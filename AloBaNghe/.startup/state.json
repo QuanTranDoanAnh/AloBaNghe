@@ -1,0 +1,8 @@
+{
+  "stage": "discovery",
+  "active_slice": "S-00",
+  "attempts": {},
+  "last_run": null,
+  "blocker": "P0 host/device verification blocked: current environment has no Android SDK/Gradle/adb or physical phone.",
+  "next_action": "On owner's trusted PC: resolve Q-08 by authorized Vivo Y04 ADB probe, generate pinned wrapper, build and inspect fixture; confirm Q-03/04/05 before audio or voice enrollment slices."
+}

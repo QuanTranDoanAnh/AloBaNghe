@@ -1,0 +1,14 @@
+[
+  {
+    "id": "SRC-01",
+    "path": "docs/sources/owner-conversation.md",
+    "title": "Owner conversation and assistant proposals",
+    "date": "2026-12-18"
+  },
+  {
+    "id": "SRC-02",
+    "path": "docs/sources/technical-references.md",
+    "title": "Official technical references and model candidates",
+    "date": "2026-12-18"
+  }
+]

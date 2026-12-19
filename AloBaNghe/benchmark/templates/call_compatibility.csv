@@ -1,0 +1,4 @@
+device_profile_hash,os_build,app,app_version,direction,call_type,route,method,consent,signal,remote_caption,speaker_role,coexistence,call_ok,stop_ok,policy_ok,status,evidence_path
+,,Zalo,,,,,,,,,,,,,,NOT_TESTED,
+,,Facebook Messenger,,,,,,,,,,,,,,NOT_TESTED,
+,,Viber,,,,,,,,,,,,,,NOT_TESTED,

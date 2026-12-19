@@ -1,0 +1,300 @@
+{
+  "format": "alobanghe.asr.metrics.v1",
+  "split": "discovery",
+  "latency_mode": "ENDPOINTED",
+  "n_cases": 4,
+  "aggregate": {
+    "speech_cases": 3,
+    "speech_ok": 2,
+    "speech_fail": 1,
+    "speech_coverage": 0.666667,
+    "word_edits": 5,
+    "reference_tokens": 13,
+    "wer_vi": 0.384615,
+    "char_edits": 17,
+    "reference_chars": 38,
+    "cer": 0.447368,
+    "first_partial_ms": null,
+    "final_latency_ms": {
+      "n": 2,
+      "expected": 3,
+      "coverage": 0.666667,
+      "p50": 510.0,
+      "p95": 700.0
+    },
+    "rtf": {
+      "n": 2,
+      "expected": 3,
+      "coverage": 0.666667,
+      "p50": 0.4,
+      "p95": 0.6
+    },
+    "silence_cases": 1,
+    "silence_fail": 0,
+    "silence_hours": 0.008333333333333333,
+    "silence_false_text_clip_count": 0,
+    "silence_false_text_clips_per_hour": 0.0
+  },
+  "by_condition": {
+    "household": {
+      "speech_cases": 1,
+      "speech_ok": 1,
+      "speech_fail": 0,
+      "speech_coverage": 1.0,
+      "word_edits": 1,
+      "reference_tokens": 4,
+      "wer_vi": 0.25,
+      "char_edits": 5,
+      "reference_chars": 13,
+      "cer": 0.384615,
+      "first_partial_ms": null,
+      "final_latency_ms": {
+        "n": 1,
+        "expected": 1,
+        "coverage": 1.0,
+        "p50": 700.0,
+        "p95": 700.0
+      },
+      "rtf": {
+        "n": 1,
+        "expected": 1,
+        "coverage": 1.0,
+        "p50": 0.6,
+        "p95": 0.6
+      },
+      "silence_cases": 0,
+      "silence_fail": 0,
+      "silence_hours": 0.0,
+      "silence_false_text_clip_count": 0,
+      "silence_false_text_clips_per_hour": null
+    },
+    "noise": {
+      "speech_cases": 1,
+      "speech_ok": 0,
+      "speech_fail": 1,
+      "speech_coverage": 0.0,
+      "word_edits": 4,
+      "reference_tokens": 4,
+      "wer_vi": 1.0,
+      "char_edits": 12,
+      "reference_chars": 12,
+      "cer": 1.0,
+      "first_partial_ms": null,
+      "final_latency_ms": {
+        "n": 0,
+        "expected": 1,
+        "coverage": 0.0,
+        "p50": null,
+        "p95": null
+      },
+      "rtf": {
+        "n": 0,
+        "expected": 1,
+        "coverage": 0.0,
+        "p50": null,
+        "p95": null
+      },
+      "silence_cases": 0,
+      "silence_fail": 0,
+      "silence_hours": 0.0,
+      "silence_false_text_clip_count": 0,
+      "silence_false_text_clips_per_hour": null
+    },
+    "quiet": {
+      "speech_cases": 1,
+      "speech_ok": 1,
+      "speech_fail": 0,
+      "speech_coverage": 1.0,
+      "word_edits": 0,
+      "reference_tokens": 5,
+      "wer_vi": 0.0,
+      "char_edits": 0,
+      "reference_chars": 13,
+      "cer": 0.0,
+      "first_partial_ms": null,
+      "final_latency_ms": {
+        "n": 1,
+        "expected": 1,
+        "coverage": 1.0,
+        "p50": 510.0,
+        "p95": 510.0
+      },
+      "rtf": {
+        "n": 1,
+        "expected": 1,
+        "coverage": 1.0,
+        "p50": 0.4,
+        "p95": 0.4
+      },
+      "silence_cases": 0,
+      "silence_fail": 0,
+      "silence_hours": 0.0,
+      "silence_false_text_clip_count": 0,
+      "silence_false_text_clips_per_hour": null
+    },
+    "silence": {
+      "speech_cases": 0,
+      "speech_ok": 0,
+      "speech_fail": 0,
+      "speech_coverage": null,
+      "word_edits": 0,
+      "reference_tokens": 0,
+      "wer_vi": null,
+      "char_edits": 0,
+      "reference_chars": 0,
+      "cer": null,
+      "first_partial_ms": null,
+      "final_latency_ms": {
+        "n": 0,
+        "expected": 0,
+        "coverage": null,
+        "p50": null,
+        "p95": null
+      },
+      "rtf": {
+        "n": 0,
+        "expected": 0,
+        "coverage": null,
+        "p50": null,
+        "p95": null
+      },
+      "silence_cases": 1,
+      "silence_fail": 0,
+      "silence_hours": 0.008333333333333333,
+      "silence_false_text_clip_count": 0,
+      "silence_false_text_clips_per_hour": 0.0
+    }
+  },
+  "by_region": {
+    "BAC": {
+      "speech_cases": 1,
+      "speech_ok": 1,
+      "speech_fail": 0,
+      "speech_coverage": 1.0,
+      "word_edits": 0,
+      "reference_tokens": 5,
+      "wer_vi": 0.0,
+      "char_edits": 0,
+      "reference_chars": 13,
+      "cer": 0.0,
+      "first_partial_ms": null,
+      "final_latency_ms": {
+        "n": 1,
+        "expected": 1,
+        "coverage": 1.0,
+        "p50": 510.0,
+        "p95": 510.0
+      },
+      "rtf": {
+        "n": 1,
+        "expected": 1,
+        "coverage": 1.0,
+        "p50": 0.4,
+        "p95": 0.4
+      },
+      "silence_cases": 0,
+      "silence_fail": 0,
+      "silence_hours": 0.0,
+      "silence_false_text_clip_count": 0,
+      "silence_false_text_clips_per_hour": null
+    },
+    "NA": {
+      "speech_cases": 0,
+      "speech_ok": 0,
+      "speech_fail": 0,
+      "speech_coverage": null,
+      "word_edits": 0,
+      "reference_tokens": 0,
+      "wer_vi": null,
+      "char_edits": 0,
+      "reference_chars": 0,
+      "cer": null,
+      "first_partial_ms": null,
+      "final_latency_ms": {
+        "n": 0,
+        "expected": 0,
+        "coverage": null,
+        "p50": null,
+        "p95": null
+      },
+      "rtf": {
+        "n": 0,
+        "expected": 0,
+        "coverage": null,
+        "p50": null,
+        "p95": null
+      },
+      "silence_cases": 1,
+      "silence_fail": 0,
+      "silence_hours": 0.008333333333333333,
+      "silence_false_text_clip_count": 0,
+      "silence_false_text_clips_per_hour": 0.0
+    },
+    "NAM": {
+      "speech_cases": 1,
+      "speech_ok": 1,
+      "speech_fail": 0,
+      "speech_coverage": 1.0,
+      "word_edits": 1,
+      "reference_tokens": 4,
+      "wer_vi": 0.25,
+      "char_edits": 5,
+      "reference_chars": 13,
+      "cer": 0.384615,
+      "first_partial_ms": null,
+      "final_latency_ms": {
+        "n": 1,
+        "expected": 1,
+        "coverage": 1.0,
+        "p50": 700.0,
+        "p95": 700.0
+      },
+      "rtf": {
+        "n": 1,
+        "expected": 1,
+        "coverage": 1.0,
+        "p50": 0.6,
+        "p95": 0.6
+      },
+      "silence_cases": 0,
+      "silence_fail": 0,
+      "silence_hours": 0.0,
+      "silence_false_text_clip_count": 0,
+      "silence_false_text_clips_per_hour": null
+    },
+    "TRUNG": {
+      "speech_cases": 1,
+      "speech_ok": 0,
+      "speech_fail": 1,
+      "speech_coverage": 0.0,
+      "word_edits": 4,
+      "reference_tokens": 4,
+      "wer_vi": 1.0,
+      "char_edits": 12,
+      "reference_chars": 12,
+      "cer": 1.0,
+      "first_partial_ms": null,
+      "final_latency_ms": {
+        "n": 0,
+        "expected": 1,
+        "coverage": 0.0,
+        "p50": null,
+        "p95": null
+      },
+      "rtf": {
+        "n": 0,
+        "expected": 1,
+        "coverage": 0.0,
+        "p50": null,
+        "p95": null
+      },
+      "silence_cases": 0,
+      "silence_fail": 0,
+      "silence_hours": 0.0,
+      "silence_false_text_clip_count": 0,
+      "silence_false_text_clips_per_hour": null
+    }
+  },
+  "limits": "Fractions, not percentages; silence is clips with false text, not utterance event rate. No inference/device/license/threshold validation. Real evidence must include provenance.",
+  "evidence_class": "SYNTHETIC_FIXTURE"
+}

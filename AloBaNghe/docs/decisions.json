@@ -1,0 +1,86 @@
+[
+  {
+    "id": "DEC-01",
+    "status": "confirmed",
+    "actor": "Product owner",
+    "locator": "SRC-01 S01",
+    "statement": "Tên AloBaNghe; Android, STT tiếng Việt."
+  },
+  {
+    "id": "DEC-02",
+    "status": "confirmed",
+    "actor": "Product owner",
+    "locator": "SRC-01 S01",
+    "statement": "Đối tượng người cao tuổi/người có vấn đề thính lực/thị lực; đơn giản, focus người đối diện chữ lớn, chủ máy chữ nhỏ hơn."
+  },
+  {
+    "id": "DEC-03",
+    "status": "confirmed",
+    "actor": "Product owner",
+    "locator": "SRC-01 S01",
+    "statement": "Hội thoại trực tiếp và mục tiêu nghe cuộc gọi Zalo/Facebook Messenger/Viber."
+  },
+  {
+    "id": "DEC-04",
+    "status": "superseded",
+    "actor": "Assistant / engineering proposal",
+    "locator": "SRC-01 S02; REF-01..11",
+    "statement": "Tách MVP A direct và MVP B external call gate; không xem guide là integrated caption."
+  },
+  {
+    "id": "DEC-05",
+    "status": "proposed",
+    "actor": "Assistant / engineering proposal",
+    "locator": "SRC-01 S02",
+    "statement": "Offline-first, no account, enrollment opt-in, UNKNOWN chữ lớn, không lưu mặc định."
+  },
+  {
+    "id": "DEC-06",
+    "status": "proposed",
+    "actor": "Assistant / engineering proposal",
+    "locator": "Technical Architecture ADRs",
+    "statement": "Native Kotlin/Compose + adapters; chốt engine qua PoC."
+  },
+  {
+    "id": "DEC-07",
+    "status": "confirmed",
+    "actor": "Product owner",
+    "locator": "SRC-01 S03",
+    "statement": "Thực hiện bước lập bốn đặc tả; chưa đồng ý toàn bộ giả định."
+  },
+  {
+    "id": "DEC-08",
+    "status": "confirmed",
+    "actor": "Product owner",
+    "locator": "SRC-01 S04",
+    "statement": "Phát triển theo giai đoạn, ưu tiên nghe trực tiếp. Giữ mục tiêu nghe call trong Phase B; không chặn phát triển direct bằng PoC-03.",
+    "supersedes": "DEC-04",
+    "affected_requirements": [
+      "REQ-002",
+      "REQ-006",
+      "REQ-013",
+      "REQ-014"
+    ]
+  },
+  {
+    "id": "DEC-09",
+    "status": "confirmed",
+    "actor": "Product owner",
+    "locator": "SRC-01 S04",
+    "statement": "Vivo Y04 Funtouch OS 15 reported reference device; actual model variant, OS/API/build/ABI/RAM not yet verified."
+  },
+  {
+    "id": "DEC-10",
+    "status": "proposed",
+    "actor": "Engineering",
+    "locator": "REF-15..17; v1.1 PoC-01",
+    "statement": "Exclude Zipformer30M from default pending rights; prioritize Zipformer2025 INT8, PhoWhisper tiny/base subject artifact-specific license and performance."
+  },
+  {
+    "id": "DEC-11",
+    "status": "proposed",
+    "actor": "Engineering",
+    "locator": "REF-18..20; v1.1 PoC-00",
+    "statement": "Use pinned provisional native Android Gradle/Kotlin Compose fixture, host Python metrics, actual device discovery; not production toolchain commitment."
+  }
+]

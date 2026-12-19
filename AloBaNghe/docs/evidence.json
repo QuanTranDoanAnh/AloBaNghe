@@ -1,0 +1,100 @@
+[
+  {
+    "id": "EV-01",
+    "source_id": "SRC-01",
+    "locator": "S01, first and third statements",
+    "kind": "direct",
+    "statement": "Android speech-to-text tiếng Việt; tên AloBaNghe."
+  },
+  {
+    "id": "EV-02",
+    "source_id": "SRC-01",
+    "locator": "S01, second and third statements",
+    "kind": "direct",
+    "statement": "Thiết kế thật đơn giản cho người cao tuổi, người có vấn đề thính lực và thị lực."
+  },
+  {
+    "id": "EV-03",
+    "source_id": "SRC-01",
+    "locator": "S01, third statement, paragraph 2",
+    "kind": "direct",
+    "statement": "Chủ máy chữ nhỏ hơn tương đối; người đối diện chữ lớn dễ nhìn."
+  },
+  {
+    "id": "EV-04",
+    "source_id": "SRC-01",
+    "locator": "S01, third statement, final paragraph",
+    "kind": "direct",
+    "statement": "Mục tiêu nhận dạng hội thoại trực tiếp và cuộc gọi Zalo/Messenger/Viber."
+  },
+  {
+    "id": "EV-05",
+    "source_id": "SRC-01",
+    "locator": "S02",
+    "kind": "proposal",
+    "statement": "Offline-first, Family Setup, optional owner enrollment, unknown=large, privacy default, minimal UI, no LLM rewrite, tests."
+  },
+  {
+    "id": "EV-06",
+    "source_id": "SRC-02",
+    "locator": "REF-01..04, REF-07, REF-11",
+    "kind": "direct",
+    "statement": "Android audio capture và call caption phụ thuộc usage, policy, quyền, thiết bị; không bypass hoặc record remote calls via Accessibility API."
+  },
+  {
+    "id": "EV-07",
+    "source_id": "SRC-02",
+    "locator": "REF-05..06, REF-09..10",
+    "kind": "hypothesis",
+    "statement": "Ứng viên ASR/speaker runtime có thể được benchmark trên Android; chất lượng và phù hợp chưa được đo."
+  },
+  {
+    "id": "EV-08",
+    "source_id": "SRC-01",
+    "locator": "S03",
+    "kind": "direct",
+    "statement": "Yêu cầu thực hiện bước kế tiếp: soạn bộ bốn đặc tả v1.0."
+  },
+  {
+    "id": "EV-09",
+    "source_id": "SRC-02",
+    "locator": "REF-08",
+    "kind": "proposal",
+    "statement": "Trợ năng native Compose, semantics và layout phải được kiểm thử."
+  },
+  {
+    "id": "EV-10",
+    "source_id": "SRC-01",
+    "locator": "S04, sentence 1",
+    "kind": "direct",
+    "statement": "Chủ sản phẩm chọn triển khai theo giai đoạn, ưu tiên nghe trực tiếp."
+  },
+  {
+    "id": "EV-11",
+    "source_id": "SRC-01",
+    "locator": "S04, sentence 2",
+    "kind": "direct",
+    "statement": "Thiết bị tham chiếu Vivo Y04, Funtouch OS 15 do chủ sản phẩm báo; không phải ADB evidence."
+  },
+  {
+    "id": "EV-12",
+    "source_id": "SRC-02",
+    "locator": "REF-12",
+    "kind": "direct",
+    "statement": "Vivo VN factory spec Funtouch OS14/Android14, T7225, RAM 4/6GB, 720×1600; actual OS/API cần kiểm tra."
+  },
+  {
+    "id": "EV-13",
+    "source_id": "SRC-02",
+    "locator": "REF-15..17,21",
+    "kind": "direct",
+    "statement": "Model metadata licenses differ: Zipformer 30M CC BY-NC-ND; candidate 2025 Apache-2.0 and PhoWhisper BSD-3-Clause labels require provenance review."
+  },
+  {
+    "id": "EV-14",
+    "source_id": "SRC-02",
+    "locator": "REF-18..20",
+    "kind": "proposal",
+    "statement": "AGP 8.9.2, Gradle 8.11.1, JDK17, SDK35, Kotlin2.1.20/Compose fixture toolchain; verify dependency/build in real environment."
+  }
+]

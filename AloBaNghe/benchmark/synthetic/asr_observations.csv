@@ -1,0 +1,5 @@
+case_id,status,hypothesis,latency_mode,first_partial_ms,final_ms,infer_ms
+SYN-01,OK,Bà ơi con qua nhà,ENDPOINTED,,510,800
+SYN-02,OK,Con đi chợ,ENDPOINTED,,700,900
+SYN-03,FAIL,,ENDPOINTED,,,
+SYN-04,OK,,ENDPOINTED,,,

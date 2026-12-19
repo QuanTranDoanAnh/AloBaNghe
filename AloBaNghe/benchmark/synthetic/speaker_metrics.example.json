@@ -1,0 +1,40 @@
+{
+  "format": "alobanghe.speaker.metrics.v1",
+  "n_segments": 4,
+  "matrix": {
+    "OWNER": {
+      "OWNER": 1,
+      "OTHER": 0,
+      "UNKNOWN": 0
+    },
+    "OTHER": {
+      "OWNER": 1,
+      "OTHER": 1,
+      "UNKNOWN": 0
+    },
+    "UNKNOWN": {
+      "OWNER": 0,
+      "OTHER": 0,
+      "UNKNOWN": 1
+    }
+  },
+  "classification_accuracy": 0.75,
+  "owner_precision": 0.5,
+  "owner_recall": 1.0,
+  "predicted_unknown_rate": 0.25,
+  "other_false_shrink": 1,
+  "true_other_n": 2,
+  "other_false_shrink_rate": 0.5,
+  "descriptive_wilson_95": [
+    0.094529,
+    0.905471
+  ],
+  "truth_unknown_shrink": 0,
+  "true_unknown_n": 1,
+  "predicted_nonowner_shrink_policy_violations": 0,
+  "hidden_any": 0,
+  "missing_any": 0,
+  "other_missing": 0,
+  "limits": "Fractions not percentages. Missing is separate failure signal; interval descriptive, correlated segments/representativeness not established. Does not prove model or device gate.",
+  "evidence_class": "SYNTHETIC_FIXTURE"
+}

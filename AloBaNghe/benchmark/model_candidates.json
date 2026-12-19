@@ -1,0 +1,12 @@
+{
+  "status": "NOT_ACQUIRED_NOT_TESTED",
+  "rules": "No model binaries included. Verify exact artifact SHA256, provenance, redistribution/conversion rights and runtime before use. No automatic download.",
+  "candidates": [
+    {"id":"ASR-A0","name":"Android on-device SpeechRecognizer (vi-VN)","class":"DEVICE_BASELINE","mode":"service partial if supported","asset":"device-dependent","license_review":"OS service terms; no automatic cloud","status":"NOT_TESTED"},
+    {"id":"ASR-A1","name":"sherpa-onnx-zipformer-vi-int8-2025-04-20","source":"https://k2-fsa.github.io/sherpa/onnx/pretrained_models/offline-transducer/zipformer-transducer-models.html","upstream":"https://huggingface.co/zzasdf/viet_iter3_pseudo_label","declared_upstream_license":"Apache-2.0","mode":"ENDPOINTED","status":"LICENSE_PROVENANCE_REVIEW_REQUIRED"},
+    {"id":"ASR-A2","name":"PhoWhisper tiny / base","source":"https://huggingface.co/vinai/PhoWhisper-tiny","alternate":"https://huggingface.co/vinai/PhoWhisper-base","declared_upstream_license":"BSD-3-Clause","mode":"ENDPOINTED","status":"CONVERSION_LICENSE_RUNTIME_REVIEW_REQUIRED"},
+    {"id":"ASR-A3","name":"Whisper tiny multilingual","source":"https://huggingface.co/openai/whisper-tiny","runtime":"https://github.com/ggml-org/whisper.cpp","declared_upstream_license":"Apache-2.0","mode":"ENDPOINTED","status":"ARTIFACT_LICENSE_RUNTIME_REVIEW_REQUIRED"},
+    {"id":"ASR-X1","name":"Zipformer 30M INT8 2026-02-09","upstream":"https://huggingface.co/hynt/Zipformer-30M-RNNT-6000h","declared_upstream_license":"CC-BY-NC-ND-4.0","mode":"ENDPOINTED","status":"EXCLUDED_PENDING_RIGHTS"},
+    {"id":"SV-01","name":"Sherpa speaker verification candidate","source":"https://k2-fsa.github.io/sherpa/onnx/speaker-identification/","status":"MODEL_AND_LICENSE_NOT_SELECTED"}
+  ]
+}

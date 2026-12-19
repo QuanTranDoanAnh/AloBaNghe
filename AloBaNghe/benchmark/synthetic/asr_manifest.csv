@@ -1,0 +1,5 @@
+case_id,split,speaker_id,region,condition,kind,reference,duration_ms
+SYN-01,discovery,SYN-A,BAC,quiet,speech,"Bà ơi, con qua nhà.",2000
+SYN-02,discovery,SYN-B,NAM,household,speech,Con không đi chợ.,1500
+SYN-03,discovery,SYN-C,TRUNG,noise,speech,Mấy giờ con đến?,1200
+SYN-04,discovery,SYN-X,NA,silence,silence,,30000

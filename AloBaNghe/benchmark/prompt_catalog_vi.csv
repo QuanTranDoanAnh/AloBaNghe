@@ -1,0 +1,46 @@
+prompt_id,category,script_vi,notes
+PROMPT-001,family,"Bà ơi, chiều nay con qua nhà thăm bà nhé.",synthetic scripted text only; label actual spoken transcript
+PROMPT-002,family,Mấy giờ con qua?,synthetic scripted text only; label actual spoken transcript
+PROMPT-003,family,Con mua cơm cho bà luôn.,synthetic scripted text only; label actual spoken transcript
+PROMPT-004,family,Mẹ có cần con giúp gì không?,synthetic scripted text only; label actual spoken transcript
+PROMPT-005,family,Ba nhớ mang theo áo khoác.,synthetic scripted text only; label actual spoken transcript
+PROMPT-006,family,Hôm nay cháu đi học về muộn.,synthetic scripted text only; label actual spoken transcript
+PROMPT-007,family,Ngày mai cả nhà về ăn cơm.,synthetic scripted text only; label actual spoken transcript
+PROMPT-008,family,Con để chìa khóa ở trên bàn.,synthetic scripted text only; label actual spoken transcript
+PROMPT-009,numbers,Chiều nay con đến lúc năm giờ.,synthetic scripted text only; label actual spoken transcript
+PROMPT-010,numbers,Sáng mai lúc tám giờ mười lăm phút.,synthetic scripted text only; label actual spoken transcript
+PROMPT-011,numbers,Giá là ba mươi lăm nghìn đồng.,synthetic scripted text only; label actual spoken transcript
+PROMPT-012,numbers,Hai ký gạo giá sáu mươi nghìn đồng.,synthetic scripted text only; label actual spoken transcript
+PROMPT-013,numbers,Số lượng là mười hai chứ không phải hai mươi.,synthetic scripted text only; label actual spoken transcript
+PROMPT-014,numbers,Ngày mười tám tháng mười hai.,synthetic scripted text only; label actual spoken transcript
+PROMPT-015,numbers,"Nhà số hai mươi lăm, đường Hoa Mai.",synthetic scripted text only; label actual spoken transcript
+PROMPT-016,numbers,Cuộc họp bắt đầu lúc chín giờ rưỡi.,synthetic scripted text only; label actual spoken transcript
+PROMPT-017,negation,Bà đừng đi chợ hôm nay.,synthetic scripted text only; label actual spoken transcript
+PROMPT-018,negation,Con không đi xe buýt.,synthetic scripted text only; label actual spoken transcript
+PROMPT-019,negation,Chưa đến giờ mở cửa.,synthetic scripted text only; label actual spoken transcript
+PROMPT-020,negation,Không cần mang theo tài liệu.,synthetic scripted text only; label actual spoken transcript
+PROMPT-021,negation,Con chưa mua được vé.,synthetic scripted text only; label actual spoken transcript
+PROMPT-022,negation,Hôm nay không có lịch hẹn.,synthetic scripted text only; label actual spoken transcript
+PROMPT-023,negation,Mẹ đừng vội ra ngoài.,synthetic scripted text only; label actual spoken transcript
+PROMPT-024,negation,"Không phải năm giờ, là sáu giờ.",synthetic scripted text only; label actual spoken transcript
+PROMPT-025,daily,Cô cho tôi một ly nước lọc.,synthetic scripted text only; label actual spoken transcript
+PROMPT-026,daily,Chú đi thẳng rồi rẽ trái.,synthetic scripted text only; label actual spoken transcript
+PROMPT-027,daily,"Trời sắp mưa, nhớ đem dù.",synthetic scripted text only; label actual spoken transcript
+PROMPT-028,daily,Bác ngồi đây chờ một lát nhé.,synthetic scripted text only; label actual spoken transcript
+PROMPT-029,daily,Tôi muốn xem lại thông tin vừa rồi.,synthetic scripted text only; label actual spoken transcript
+PROMPT-030,daily,Hôm nay cửa hàng đóng cửa sớm.,synthetic scripted text only; label actual spoken transcript
+PROMPT-031,daily,Xin hãy nói chậm hơn một chút.,synthetic scripted text only; label actual spoken transcript
+PROMPT-032,daily,"Tôi nghe không rõ, bạn nói lại giúp tôi.",synthetic scripted text only; label actual spoken transcript
+PROMPT-033,long,"Cuối tuần này chúng con sẽ về thăm nhà, nếu trời mưa thì con sẽ gọi lại để báo giờ đến.",synthetic scripted text only; label actual spoken transcript
+PROMPT-034,long,"Sáng mai con qua đón ba rồi mình đi ăn sáng, sau đó ghé thăm bác Tư.",synthetic scripted text only; label actual spoken transcript
+PROMPT-035,long,Khi tới nơi con sẽ gọi điện trước để bà không cần phải đứng đợi ngoài cổng.,synthetic scripted text only; label actual spoken transcript
+PROMPT-036,long,"Tôi muốn hỏi giờ mở cửa và cách đi đến quầy thông tin, anh có thể chỉ giúp tôi không?",synthetic scripted text only; label actual spoken transcript
+PROMPT-037,long,"Nếu hôm nay con về trễ thì mẹ cứ ăn cơm trước, đừng đợi con.",synthetic scripted text only; label actual spoken transcript
+PROMPT-038,code_switch,Con đã gửi hình qua Zalo.,synthetic scripted text only; label actual spoken transcript
+PROMPT-039,code_switch,Mẹ mở Messenger rồi chọn cuộc gọi nhé.,synthetic scripted text only; label actual spoken transcript
+PROMPT-040,code_switch,Ba nhớ kiểm tra Wi-Fi ở nhà.,synthetic scripted text only; label actual spoken transcript
+PROMPT-041,code_switch,Con sẽ gọi video cho bà vào buổi tối.,synthetic scripted text only; label actual spoken transcript
+PROMPT-042,names,Bác Tư và cô Lan sẽ đến thăm.,synthetic scripted text only; label actual spoken transcript
+PROMPT-043,names,Anh Minh gửi lời hỏi thăm bà.,synthetic scripted text only; label actual spoken transcript
+PROMPT-044,names,Cháu An đi cùng cô Hương.,synthetic scripted text only; label actual spoken transcript
+PROMPT-045,names,Hẹn gặp ở đường Hoa Mai.,synthetic scripted text only; label actual spoken transcript

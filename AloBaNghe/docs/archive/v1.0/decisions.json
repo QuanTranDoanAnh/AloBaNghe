@@ -1,0 +1,51 @@
+[
+  {
+    "id": "DEC-01",
+    "status": "confirmed",
+    "actor": "Product owner",
+    "locator": "SRC-01 S01",
+    "statement": "Tên AloBaNghe; Android, STT tiếng Việt."
+  },
+  {
+    "id": "DEC-02",
+    "status": "confirmed",
+    "actor": "Product owner",
+    "locator": "SRC-01 S01",
+    "statement": "Đối tượng người cao tuổi/người có vấn đề thính lực/thị lực; đơn giản, focus người đối diện chữ lớn, chủ máy chữ nhỏ hơn."
+  },
+  {
+    "id": "DEC-03",
+    "status": "confirmed",
+    "actor": "Product owner",
+    "locator": "SRC-01 S01",
+    "statement": "Hội thoại trực tiếp và mục tiêu nghe cuộc gọi Zalo/Facebook Messenger/Viber."
+  },
+  {
+    "id": "DEC-04",
+    "status": "proposed",
+    "actor": "Assistant / engineering proposal",
+    "locator": "SRC-01 S02; REF-01..11",
+    "statement": "Tách MVP A direct và MVP B external call gate; không xem guide là integrated caption."
+  },
+  {
+    "id": "DEC-05",
+    "status": "proposed",
+    "actor": "Assistant / engineering proposal",
+    "locator": "SRC-01 S02",
+    "statement": "Offline-first, no account, enrollment opt-in, UNKNOWN chữ lớn, không lưu mặc định."
+  },
+  {
+    "id": "DEC-06",
+    "status": "proposed",
+    "actor": "Assistant / engineering proposal",
+    "locator": "Technical Architecture ADRs",
+    "statement": "Native Kotlin/Compose + adapters; chốt engine qua PoC."
+  },
+  {
+    "id": "DEC-07",
+    "status": "confirmed",
+    "actor": "Product owner",
+    "locator": "SRC-01 S03",
+    "statement": "Thực hiện bước lập bốn đặc tả; chưa đồng ý toàn bộ giả định."
+  }
+]

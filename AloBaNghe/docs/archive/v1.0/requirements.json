@@ -1,0 +1,429 @@
+[
+  {
+    "id": "REQ-001",
+    "status": "confirmed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Android application AloBaNghe dùng tiếng Việt và nhận dạng tiếng Việt.",
+    "evidence_ids": [
+      "EV-01"
+    ],
+    "decision_ids": [
+      "DEC-01"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-001",
+        "given": "Thiết bị Android mục tiêu, app đã cài",
+        "when": "Mở app sẵn sàng và nói câu tiếng Việt",
+        "then": "Tên AloBaNghe, controls tiếng Việt và transcript tiếng Việt hiển thị."
+      }
+    ]
+  },
+  {
+    "id": "REQ-002",
+    "status": "confirmed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Lắng nghe trực tiếp người đối diện, nhận dạng speech-to-text gần thời gian thực.",
+    "evidence_ids": [
+      "EV-04",
+      "EV-01"
+    ],
+    "decision_ids": [
+      "DEC-03"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-002",
+        "given": "Mic được phép, engine ready, người dùng chọn nghe trực tiếp",
+        "when": "Người đối diện nói câu mẫu",
+        "then": "Caption hiển thị đúng nội dung tham chiếu theo ngưỡng PoC được duyệt; không yêu cầu bấm mic mỗi câu."
+      }
+    ]
+  },
+  {
+    "id": "REQ-003",
+    "status": "confirmed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "UI thật đơn giản, dễ đọc và dễ thao tác với thị lực/thính lực hạn chế.",
+    "evidence_ids": [
+      "EV-02"
+    ],
+    "decision_ids": [
+      "DEC-02"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-003",
+        "given": "Người dùng mục tiêu sau setup",
+        "when": "Tự mở và bắt đầu/dừng phiên, điều chỉnh chữ",
+        "then": "Hoàn thành các tác vụ chính với nút rõ ràng, không clipping; usability gate được đánh giá."
+      }
+    ]
+  },
+  {
+    "id": "REQ-004",
+    "status": "confirmed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Lời của người đối diện hiển thị bằng chữ lớn, dễ nhận biết, ưu tiên đọc.",
+    "evidence_ids": [
+      "EV-03"
+    ],
+    "decision_ids": [
+      "DEC-02"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-004",
+        "given": "Segment other (label oracle)",
+        "when": "Render conversation",
+        "then": "Font role primary lớn hơn owner; chữ dễ nhìn và không phụ thuộc màu để phân biệt."
+      }
+    ]
+  },
+  {
+    "id": "REQ-005",
+    "status": "confirmed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Lời chủ máy hiển thị chữ nhỏ hơn tương đối, vẫn dễ đọc.",
+    "evidence_ids": [
+      "EV-03"
+    ],
+    "decision_ids": [
+      "DEC-02"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-005",
+        "given": "Segment owner có xác định tin cậy",
+        "when": "Render cạnh segment other",
+        "then": "Cỡ chữ chủ máy nhỏ hơn other nhưng không dưới minimum UI; nhãn Tôi rõ."
+      }
+    ]
+  },
+  {
+    "id": "REQ-006",
+    "status": "confirmed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Mục tiêu caption lời đầu xa của Zalo, Messenger, Viber trong cuộc gọi; feasibility phải xác minh riêng từng tuple.",
+    "evidence_ids": [
+      "EV-04",
+      "EV-06"
+    ],
+    "decision_ids": [
+      "DEC-03"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-006",
+        "given": "Từng app trên tuple đã được phép, thiết bị thực và người tham gia đồng ý",
+        "when": "Thực hiện voice/video call và đọc câu scripted ở đầu xa",
+        "then": "Caption đầu xa đọc được trong UI AloBaNghe; cuộc gọi không gián đoạn, stop/revoke hoạt động, policy pass; nếu không thì gate FAIL/BLOCKED, không tự công bố hỗ trợ."
+      }
+    ]
+  },
+  {
+    "id": "REQ-007",
+    "status": "proposed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Owner classification chỉ khi tin cậy; unknown/overlap/no profile luôn chữ lớn, không ẩn.",
+    "evidence_ids": [
+      "EV-05",
+      "EV-07"
+    ],
+    "decision_ids": [
+      "DEC-05"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-007",
+        "given": "No profile hoặc classifier low-score/ambiguous",
+        "when": "Nhận đoạn lời nói",
+        "then": "Đoạn được gán UNKNOWN, text chữ lớn vẫn hiện kể cả tùy chọn ẩn owner; benchmark other→owner theo gate."
+      }
+    ]
+  },
+  {
+    "id": "REQ-008",
+    "status": "proposed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Session liên tục, partial/final không duplicate; giữ scroll khi đọc câu cũ.",
+    "evidence_ids": [
+      "EV-05"
+    ],
+    "decision_ids": [
+      "DEC-05"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-008",
+        "given": "Một segment partial bị revision và người dùng cuộn lên",
+        "when": "Final và các đoạn mới đến",
+        "then": "Một final mỗi segment, thứ tự ổn định; màn hình không tự kéo xuống, nút Về lời mới nhất và tiếp tục buffer có giới hạn."
+      }
+    ]
+  },
+  {
+    "id": "REQ-009",
+    "status": "proposed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Family Setup hỗ trợ font, mic, model, enrollment tự nguyện.",
+    "evidence_ids": [
+      "EV-05"
+    ],
+    "decision_ids": [
+      "DEC-05"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-009",
+        "given": "Cài lần đầu, người thân hỗ trợ",
+        "when": "Thiết lập chữ/mic/model, bỏ qua mẫu giọng",
+        "then": "Core STT vẫn sử dụng được và tất cả chuỗi không ép cung cấp mẫu."
+      }
+    ]
+  },
+  {
+    "id": "REQ-010",
+    "status": "proposed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Không lưu audio/transcript lâu dài mặc định, capture chỉ theo ý người dùng; bảo vệ dữ liệu.",
+    "evidence_ids": [
+      "EV-05",
+      "EV-06"
+    ],
+    "decision_ids": [
+      "DEC-05"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-010",
+        "given": "Một session có transcript với default settings",
+        "when": "Dừng, rời phiên, restart app",
+        "then": "Không khôi phục transcript, không có file audio/transcript mặc định hay log nội dung; capture dừng."
+      }
+    ]
+  },
+  {
+    "id": "REQ-011",
+    "status": "proposed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Kiểm tra permission và model readiness, xử lý lỗi rõ ràng.",
+    "evidence_ids": [
+      "EV-05",
+      "EV-06"
+    ],
+    "decision_ids": [
+      "DEC-05"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-011",
+        "given": "Permission denied hoặc model chưa có/hỏng",
+        "when": "Bắt đầu nghe",
+        "then": "Không giả trạng thái listening; thông báo cụ thể, cách setup/retry và quay lại."
+      }
+    ]
+  },
+  {
+    "id": "REQ-012",
+    "status": "proposed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Offline-first core khi model đã cài.",
+    "evidence_ids": [
+      "EV-05",
+      "EV-07"
+    ],
+    "decision_ids": [
+      "DEC-05"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-012",
+        "given": "Model verified cục bộ, airplane mode",
+        "when": "Bắt đầu phiên direct",
+        "then": "Caption hoạt động, không egress audio hay tự chuyển cloud; kết quả theo offline evaluation."
+      }
+    ]
+  },
+  {
+    "id": "REQ-013",
+    "status": "proposed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Capability matrix theo device/OS/app/version/call route/method, chỉ enable đường verified.",
+    "evidence_ids": [
+      "EV-06"
+    ],
+    "decision_ids": [
+      "DEC-04"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-013",
+        "given": "Tuple mới/version thay đổi hoặc chưa test",
+        "when": "Chọn app gọi",
+        "then": "NOT_TESTED hoặc trạng thái phù hợp; không khởi động capture giả; verified chỉ khi evidence hợp lệ."
+      }
+    ]
+  },
+  {
+    "id": "REQ-014",
+    "status": "proposed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Unsupported call fallback trung thực, không bypass; incoming consent/revoke handled.",
+    "evidence_ids": [
+      "EV-06"
+    ],
+    "decision_ids": [
+      "DEC-04"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-014",
+        "given": "Call route không capture được hoặc quyền bị thu hồi",
+        "when": "Bấm nghe cuộc gọi",
+        "then": "Hiển thị lỗi/guide đúng khả năng, không thu vượt quyền, không giả caption, không ngắt cuộc gọi."
+      }
+    ]
+  },
+  {
+    "id": "REQ-015",
+    "status": "proposed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Session lifecycle và state visible; stop idempotent và cleanup.",
+    "evidence_ids": [
+      "EV-05",
+      "EV-06"
+    ],
+    "decision_ids": [
+      "DEC-05"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-015",
+        "given": "Active session, mic I/O hoặc permission bị ngắt",
+        "when": "Bấm Dừng (hai lần) hoặc OS revoke",
+        "then": "Mic/native jobs giải phóng, UI dừng/gián đoạn đúng, không auto-restart."
+      }
+    ]
+  },
+  {
+    "id": "REQ-016",
+    "status": "proposed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Đánh giá ASR fidelity, latency, số/từ phủ định; không rewrite LLM.",
+    "evidence_ids": [
+      "EV-05",
+      "EV-07"
+    ],
+    "decision_ids": [
+      "DEC-06"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-016",
+        "given": "Held-out fixtures có giọng vùng miền, số, phủ định, silence",
+        "when": "Benchmark candidates",
+        "then": "Báo WER/CER, critical exact match, latency p50/p95, false text silence theo protocol, không sửa nghĩa; quyết định gate theo ngưỡng duyệt."
+      }
+    ]
+  },
+  {
+    "id": "REQ-017",
+    "status": "proposed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Trợ năng font scaling, TalkBack, touch, contrast và real-user test.",
+    "evidence_ids": [
+      "EV-02",
+      "EV-09"
+    ],
+    "decision_ids": [
+      "DEC-02"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-017",
+        "given": "Font scale 100/130/200%, width 320..600dp, portrait/landscape và TalkBack",
+        "when": "Thực hiện start, scroll, font change, stop, error flow",
+        "then": "Critical controls reachable, transcript không clipping, contrast/semantics đạt gate; user tests có evidence."
+      }
+    ]
+  },
+  {
+    "id": "REQ-018",
+    "status": "proposed",
+    "priority": "P0",
+    "owner": "Product Owner",
+    "statement": "Voice profile opt-in, stored protected, xóa được; không có profile dùng unknown.",
+    "evidence_ids": [
+      "EV-05"
+    ],
+    "decision_ids": [
+      "DEC-05"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-018",
+        "given": "Mẫu giọng đã có",
+        "when": "Người dùng xóa mẫu rồi nói",
+        "then": "Profile và cache không còn dùng được; classifier fallback UNKNOWN chữ lớn."
+      }
+    ]
+  },
+  {
+    "id": "REQ-019",
+    "status": "deferred",
+    "priority": "P2",
+    "owner": "Product Owner",
+    "statement": "Quick reply bằng text-to-speech, sử dụng chủ động.",
+    "evidence_ids": [
+      "EV-05"
+    ],
+    "decision_ids": [],
+    "acceptance": [
+      {
+        "id": "AC-019",
+        "given": "Future scope được duyệt",
+        "when": "Chủ máy chọn câu trả lời và bấm đọc",
+        "then": "Chỉ phát đúng nội dung user yêu cầu; không thực thi trong MVP."
+      }
+    ]
+  },
+  {
+    "id": "REQ-020",
+    "status": "deferred",
+    "priority": "P1",
+    "owner": "Product Owner",
+    "statement": "Own VoIP call với RX/TX riêng (phạm vi độc lập).",
+    "evidence_ids": [
+      "EV-06"
+    ],
+    "decision_ids": [
+      "DEC-04"
+    ],
+    "acceptance": [
+      {
+        "id": "AC-020",
+        "given": "Future scope, hai bên consent và luồng riêng được test",
+        "when": "Tạo call trong AloBaNghe",
+        "then": "Caption remote ưu tiên đúng, owner distinct; không tự coi là tích hợp 3 app mục tiêu."
+      }
+    ]
+  }
+]

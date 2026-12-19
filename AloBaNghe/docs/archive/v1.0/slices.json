@@ -1,0 +1,299 @@
+[
+  {
+    "id": "S-01",
+    "status": "planned",
+    "outcome": "Owner review baseline, xác nhận release scope/devices",
+    "requirement_ids": [
+      "REQ-001",
+      "REQ-002",
+      "REQ-003",
+      "REQ-004",
+      "REQ-005",
+      "REQ-006"
+    ],
+    "depends_on": [],
+    "question_ids": [
+      "Q-01",
+      "Q-02"
+    ],
+    "context_paths": [
+      "docs/AloBaNghe_01_Product_Intent_Specification_v1.0.md",
+      "docs/AloBaNghe_02_Product_Functional_Specification_v1.0.md",
+      "docs/AloBaNghe_03_Accessibility_and_UI_UX_Design_Specification_v1.0.md",
+      "docs/AloBaNghe_04_Technical_Architecture_and_Technology_PoC_Specification_v1.0.md",
+      "docs/requirements.json",
+      "docs/questions.json"
+    ],
+    "checks": [],
+    "acceptance_method": "Owner decision log và nguồn evidence",
+    "readiness_note": "No code repo, executable checks or owner gate yet. Populate real verification commands before marking ready; do not run verify on planned slice."
+  },
+  {
+    "id": "S-02",
+    "status": "planned",
+    "outcome": "PoC-01: benchmark ASR",
+    "requirement_ids": [
+      "REQ-002",
+      "REQ-012",
+      "REQ-016"
+    ],
+    "depends_on": [
+      "S-01"
+    ],
+    "question_ids": [
+      "Q-02",
+      "Q-04",
+      "Q-05"
+    ],
+    "context_paths": [
+      "docs/AloBaNghe_01_Product_Intent_Specification_v1.0.md",
+      "docs/AloBaNghe_02_Product_Functional_Specification_v1.0.md",
+      "docs/AloBaNghe_03_Accessibility_and_UI_UX_Design_Specification_v1.0.md",
+      "docs/AloBaNghe_04_Technical_Architecture_and_Technology_PoC_Specification_v1.0.md",
+      "docs/requirements.json",
+      "docs/questions.json"
+    ],
+    "checks": [],
+    "acceptance_method": "Physical device benchmark and reviewed report",
+    "readiness_note": "No code repo, executable checks or owner gate yet. Populate real verification commands before marking ready; do not run verify on planned slice."
+  },
+  {
+    "id": "S-03",
+    "status": "planned",
+    "outcome": "PoC-02: speaker verification và UNKNOWN",
+    "requirement_ids": [
+      "REQ-004",
+      "REQ-005",
+      "REQ-007",
+      "REQ-018"
+    ],
+    "depends_on": [
+      "S-01"
+    ],
+    "question_ids": [
+      "Q-02",
+      "Q-03",
+      "Q-04",
+      "Q-05"
+    ],
+    "context_paths": [
+      "docs/AloBaNghe_01_Product_Intent_Specification_v1.0.md",
+      "docs/AloBaNghe_02_Product_Functional_Specification_v1.0.md",
+      "docs/AloBaNghe_03_Accessibility_and_UI_UX_Design_Specification_v1.0.md",
+      "docs/AloBaNghe_04_Technical_Architecture_and_Technology_PoC_Specification_v1.0.md",
+      "docs/requirements.json",
+      "docs/questions.json"
+    ],
+    "checks": [],
+    "acceptance_method": "Labelled speaker holdout and UI safety oracle",
+    "readiness_note": "No code repo, executable checks or owner gate yet. Populate real verification commands before marking ready; do not run verify on planned slice."
+  },
+  {
+    "id": "S-04",
+    "status": "planned",
+    "outcome": "PoC-03: 3 call platforms/tuples",
+    "requirement_ids": [
+      "REQ-006",
+      "REQ-013",
+      "REQ-014"
+    ],
+    "depends_on": [
+      "S-01"
+    ],
+    "question_ids": [
+      "Q-01",
+      "Q-02",
+      "Q-06"
+    ],
+    "context_paths": [
+      "docs/AloBaNghe_01_Product_Intent_Specification_v1.0.md",
+      "docs/AloBaNghe_02_Product_Functional_Specification_v1.0.md",
+      "docs/AloBaNghe_03_Accessibility_and_UI_UX_Design_Specification_v1.0.md",
+      "docs/AloBaNghe_04_Technical_Architecture_and_Technology_PoC_Specification_v1.0.md",
+      "docs/requirements.json",
+      "docs/questions.json"
+    ],
+    "checks": [],
+    "acceptance_method": "Physical call compatibility evidence and policy review",
+    "readiness_note": "No code repo, executable checks or owner gate yet. Populate real verification commands before marking ready; do not run verify on planned slice."
+  },
+  {
+    "id": "S-05",
+    "status": "planned",
+    "outcome": "PoC-04: accessibility fixture & user tests",
+    "requirement_ids": [
+      "REQ-003",
+      "REQ-004",
+      "REQ-005",
+      "REQ-017"
+    ],
+    "depends_on": [
+      "S-01"
+    ],
+    "question_ids": [
+      "Q-02",
+      "Q-03",
+      "Q-04"
+    ],
+    "context_paths": [
+      "docs/AloBaNghe_01_Product_Intent_Specification_v1.0.md",
+      "docs/AloBaNghe_02_Product_Functional_Specification_v1.0.md",
+      "docs/AloBaNghe_03_Accessibility_and_UI_UX_Design_Specification_v1.0.md",
+      "docs/AloBaNghe_04_Technical_Architecture_and_Technology_PoC_Specification_v1.0.md",
+      "docs/requirements.json",
+      "docs/questions.json"
+    ],
+    "checks": [],
+    "acceptance_method": "Fixture/screenshots + observed target users",
+    "readiness_note": "No code repo, executable checks or owner gate yet. Populate real verification commands before marking ready; do not run verify on planned slice."
+  },
+  {
+    "id": "S-06",
+    "status": "planned",
+    "outcome": "Direct conversation vertical slice",
+    "requirement_ids": [
+      "REQ-001",
+      "REQ-002",
+      "REQ-003",
+      "REQ-004",
+      "REQ-005",
+      "REQ-007",
+      "REQ-008",
+      "REQ-015"
+    ],
+    "depends_on": [
+      "S-02",
+      "S-03",
+      "S-05"
+    ],
+    "question_ids": [
+      "Q-02",
+      "Q-03",
+      "Q-04",
+      "Q-07"
+    ],
+    "context_paths": [
+      "docs/AloBaNghe_01_Product_Intent_Specification_v1.0.md",
+      "docs/AloBaNghe_02_Product_Functional_Specification_v1.0.md",
+      "docs/AloBaNghe_03_Accessibility_and_UI_UX_Design_Specification_v1.0.md",
+      "docs/AloBaNghe_04_Technical_Architecture_and_Technology_PoC_Specification_v1.0.md",
+      "docs/requirements.json",
+      "docs/questions.json"
+    ],
+    "checks": [],
+    "acceptance_method": "Unit/component/instrumented check definitions after repo init; user review",
+    "readiness_note": "No code repo, executable checks or owner gate yet. Populate real verification commands before marking ready; do not run verify on planned slice."
+  },
+  {
+    "id": "S-07",
+    "status": "planned",
+    "outcome": "Setup privacy offline & lifecycle hardening",
+    "requirement_ids": [
+      "REQ-009",
+      "REQ-010",
+      "REQ-011",
+      "REQ-012",
+      "REQ-015",
+      "REQ-018"
+    ],
+    "depends_on": [
+      "S-06"
+    ],
+    "question_ids": [
+      "Q-05",
+      "Q-07"
+    ],
+    "context_paths": [
+      "docs/AloBaNghe_01_Product_Intent_Specification_v1.0.md",
+      "docs/AloBaNghe_02_Product_Functional_Specification_v1.0.md",
+      "docs/AloBaNghe_03_Accessibility_and_UI_UX_Design_Specification_v1.0.md",
+      "docs/AloBaNghe_04_Technical_Architecture_and_Technology_PoC_Specification_v1.0.md",
+      "docs/requirements.json",
+      "docs/questions.json"
+    ],
+    "checks": [],
+    "acceptance_method": "Runtime and privacy checks, offline/permission/revoke evidence",
+    "readiness_note": "No code repo, executable checks or owner gate yet. Populate real verification commands before marking ready; do not run verify on planned slice."
+  },
+  {
+    "id": "S-08",
+    "status": "planned",
+    "outcome": "Supported external call caption vertical slice",
+    "requirement_ids": [
+      "REQ-006",
+      "REQ-013",
+      "REQ-014",
+      "REQ-015"
+    ],
+    "depends_on": [
+      "S-04",
+      "S-07"
+    ],
+    "question_ids": [
+      "Q-01",
+      "Q-02",
+      "Q-06",
+      "Q-07"
+    ],
+    "context_paths": [
+      "docs/AloBaNghe_01_Product_Intent_Specification_v1.0.md",
+      "docs/AloBaNghe_02_Product_Functional_Specification_v1.0.md",
+      "docs/AloBaNghe_03_Accessibility_and_UI_UX_Design_Specification_v1.0.md",
+      "docs/AloBaNghe_04_Technical_Architecture_and_Technology_PoC_Specification_v1.0.md",
+      "docs/requirements.json",
+      "docs/questions.json"
+    ],
+    "checks": [],
+    "acceptance_method": "Real call tests and verified tuple gate only",
+    "readiness_note": "No code repo, executable checks or owner gate yet. Populate real verification commands before marking ready; do not run verify on planned slice."
+  },
+  {
+    "id": "S-09",
+    "status": "planned",
+    "outcome": "Release assessment (MVP scope chosen by owner)",
+    "requirement_ids": [
+      "REQ-001",
+      "REQ-002",
+      "REQ-003",
+      "REQ-004",
+      "REQ-005",
+      "REQ-006",
+      "REQ-007",
+      "REQ-008",
+      "REQ-009",
+      "REQ-010",
+      "REQ-011",
+      "REQ-012",
+      "REQ-013",
+      "REQ-014",
+      "REQ-015",
+      "REQ-016",
+      "REQ-017",
+      "REQ-018"
+    ],
+    "depends_on": [
+      "S-07",
+      "S-08"
+    ],
+    "question_ids": [
+      "Q-01",
+      "Q-02",
+      "Q-03",
+      "Q-04",
+      "Q-05",
+      "Q-06",
+      "Q-07"
+    ],
+    "context_paths": [
+      "docs/AloBaNghe_01_Product_Intent_Specification_v1.0.md",
+      "docs/AloBaNghe_02_Product_Functional_Specification_v1.0.md",
+      "docs/AloBaNghe_03_Accessibility_and_UI_UX_Design_Specification_v1.0.md",
+      "docs/AloBaNghe_04_Technical_Architecture_and_Technology_PoC_Specification_v1.0.md",
+      "docs/requirements.json",
+      "docs/questions.json"
+    ],
+    "checks": [],
+    "acceptance_method": "All in-scope gates passed; if MVP A chosen adjust dependency formally; no false claims",
+    "readiness_note": "No code repo, executable checks or owner gate yet. Populate real verification commands before marking ready; do not run verify on planned slice."
+  }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "id": "Q-01",
+    "status": "open",
+    "priority": "P0",
+    "owner": "Product Owner + Engineering Lead",
+    "question": "Bản phát hành đầu có bắt buộc caption trực tiếp cả 3 app gọi không hay cho phép MVP A nội bộ/độc lập trước khi gate PoC-03 PASS?",
+    "requirement_ids": [
+      "REQ-006",
+      "REQ-013",
+      "REQ-014"
+    ]
+  },
+  {
+    "id": "Q-02",
+    "status": "open",
+    "priority": "P0",
+    "owner": "Product Owner + Engineering Lead",
+    "question": "Thiết bị smartphone Android thực tế của người thân: hãng, model, OS, RAM, app version và route mong muốn? Chốt máy tham chiếu.",
+    "requirement_ids": [
+      "REQ-002",
+      "REQ-006",
+      "REQ-012",
+      "REQ-013",
+      "REQ-016",
+      "REQ-017"
+    ]
+  },
+  {
+    "id": "Q-03",
+    "status": "open",
+    "priority": "P0",
+    "owner": "Product Owner + Engineering Lead",
+    "question": "Chốt fallback UNKNOWN luôn chữ lớn; mẫu giọng tự nguyện và không tự động ẩn lời chủ máy? Chấp nhận trade-off chưa phân loại?",
+    "requirement_ids": [
+      "REQ-004",
+      "REQ-005",
+      "REQ-007",
+      "REQ-009",
+      "REQ-018"
+    ]
+  },
+  {
+    "id": "Q-04",
+    "status": "open",
+    "priority": "P0",
+    "owner": "Product Owner + Engineering Lead",
+    "question": "Chốt KPI WER/CER/latency, denominator speaker false shrink, và acceptance thresholds sau PoC; cần bao nhiêu thiết bị/người dùng?",
+    "requirement_ids": [
+      "REQ-002",
+      "REQ-007",
+      "REQ-016",
+      "REQ-017"
+    ]
+  },
+  {
+    "id": "Q-05",
+    "status": "open",
+    "priority": "P0",
+    "owner": "Product Owner + Engineering Lead",
+    "question": "Offline bắt buộc sau cài model và chính sách dữ liệu: không lịch sử/audio persist mặc định, chỉ model download, no cloud?",
+    "requirement_ids": [
+      "REQ-010",
+      "REQ-012",
+      "REQ-018"
+    ]
+  },
+  {
+    "id": "Q-06",
+    "status": "open",
+    "priority": "P1",
+    "owner": "Product Owner + Engineering Lead",
+    "question": "Khi call không hỗ trợ, có chấp nhận hướng dẫn native Live Caption/thiết bị thứ hai? Có nhu cầu own VoIP riêng nếu 3 kênh không khả thi?",
+    "requirement_ids": [
+      "REQ-014",
+      "REQ-020"
+    ]
+  },
+  {
+    "id": "Q-07",
+    "status": "open",
+    "priority": "P1",
+    "owner": "Product Owner + Engineering Lead",
+    "question": "Cần hiển thị câu khi app background hay giữ foreground cho nghe trực tiếp? Có cần lưu/chia sẻ hội thoại chủ động sau này?",
+    "requirement_ids": [
+      "REQ-008",
+      "REQ-010",
+      "REQ-015"
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+AloBaNghe v1.1 — Repository preparation verification
+Date: 18/12/2026 | Scope: structural and host tools, NO real Android or ASR benchmark
+=== Host tooling ===
+Python 3.12.16
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+git version 2.56.1
+=== Python tests ===
+test_explicit_selection (test_device_probe.DeviceProbeTests.test_explicit_selection) ... ok
+test_profile_no_serial (test_device_probe.DeviceProbeTests.test_profile_no_serial) ... ok
+test_unauthorized_and_multiple (test_device_probe.DeviceProbeTests.test_unauthorized_and_multiple) ... ok
+test_micro_wer_failure_and_silence (test_evaluate.EvaluationTests.test_micro_wer_failure_and_silence) ... ok
+test_mixed_split_rejected (test_evaluate.EvaluationTests.test_mixed_split_rejected) ... ok
+test_normalization_diacritics_and_negation (test_evaluate.EvaluationTests.test_normalization_diacritics_and_negation) ... ok
+test_reject_invalid_timings_and_false_fail (test_evaluate.EvaluationTests.test_reject_invalid_timings_and_false_fail) ... ok
+test_reject_missing_and_duplicate (test_evaluate.EvaluationTests.test_reject_missing_and_duplicate) ... ok
+test_speaker_false_shrink_unknown_and_missing (test_evaluate.EvaluationTests.test_speaker_false_shrink_unknown_and_missing) ... ok
+test_speaker_zero_denominator (test_evaluate.EvaluationTests.test_speaker_zero_denominator) ... ok
+test_streaming_p95_and_missing_timing (test_evaluate.EvaluationTests.test_streaming_p95_and_missing_timing) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.005s
+
+OK
+=== Current ledger/code structure ===
+Specs=5, requirements=20, decisions=11, evidence=14, questions=8, slices=11
+Open P0 questions=4; Phase A call dependency: none
+STRUCTURAL VALIDATION: PASS
+NOT VERIFIED: Android compilation/install, actual Vivo device, ASR, speaker, call compatibility, accessibility user tests, product acceptance.
+=== Startup toolkit 1.0 global lint ===
+{
+  "result": "structurally_valid",
+  "semantic_review": "required",
+  "acceptance": "not_inferred"
+}
+=== PoC-00 readiness structural lint (not runtime readiness) ===
+{
+  "result": "structurally_ready",
+  "semantic_review": "required",
+  "acceptance": "not_inferred"
+}
+=== Synthetic-only scorer CLI ===
+Scored asr: evidence/private/synthetic_asr_metrics.json (SYNTHETIC_FIXTURE); not a device PASS
+Scored speaker: evidence/private/synthetic_speaker_metrics.json (SYNTHETIC_FIXTURE); not a device PASS
+=== Actual Android check (expected blocked in this environment) ===
+BLOCKED: Gradle wrapper or Gradle 8.11.1 not installed.
+Exit code: 2
+=== Device probe (expected blocked; adb absent) ===
+BLOCKED: adb not found. Install Android Platform Tools and add to PATH.
+Exit code: 2
+=== Delivery classification ===
+PASS: host unit tests, synthetic evaluator CLI, structural reference validation and dependency graph.
+BLOCKED: actual Gradle build, Kotlin JUnit tests, SDK/emulator/physical Y04 device probe, install, UI rendering/accessibility.
+NOT EXECUTED: ASR inference, speaker model, benchmark data collection, calls, real-user tests, product acceptance.
+Seed has no microphone/network permission or model. No APK, actual model result, or call support claimed.
+Open: Q-03,Q-04,Q-05,Q-08 (plus P1 Q-07; Q-06 deferred).
+No current Play Store target SDK verification, licensed redistribution approval, or shipping assurance.

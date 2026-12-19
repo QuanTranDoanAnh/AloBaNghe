@@ -1,0 +1,2 @@
+# Evidence directory
+Private/ is ignored: store raw labelled observations locally only after participant consent. Keep actual device profile, build logs, audio, model artifacts, speaker embeddings/recordings, test user records and screenshots of identifiable content out of Git and agent uploads. Only redacted aggregate reports and synthetic data can be intentionally checked in. No actual phone or speech was tested when this repository was prepared.

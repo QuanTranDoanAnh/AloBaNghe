@@ -1,0 +1,31 @@
+# startup-engineering private runtime
+.startup/runs/
+.startup/context/
+docs/sources/raw/
+__pycache__/
+
+# Android and local machine
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+*.apk
+*.aab
+*.jks
+*.keystore
+# Private benchmark assets, voice, model files/logs (not source)
+evidence/private/
+benchmark/private/
+models/
+*.wav
+*.pcm
+*.onnx
+*.gguf
+*.bin
+*.pt
+*.safetensors
+__pycache__/
+*.pyc
+# local env
+.env
