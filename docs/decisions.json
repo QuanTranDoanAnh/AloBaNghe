@@ -78,14 +78,14 @@
   },
   {
     "id": "DEC-11",
-    "status": "proposed",
+    "status": "superseded",
     "actor": "Engineering",
     "locator": "REF-18..20; v1.1 PoC-00",
     "statement": "Use pinned provisional native Android Gradle/Kotlin Compose fixture, host Python metrics, actual device discovery; not production toolchain commitment."
   },
   {
     "id": "DEC-12",
-    "status": "proposed",
+    "status": "confirmed",
     "actor": "Engineering",
     "locator": "REF-22..24; docs/adr/ADR-001-retire-gradle-8.11.1.md; docs/technology-baseline-v1.2.md",
     "statement": "Retire Gradle 8.11.1 baseline (End of life; affected by GHSA-586q-8676-p43g Critical CVSS 9.3 Kotlin DSL plugin accessor code injection and GHSA-882j-w269-vr32 High, both patched only in 8.14.9). Adopt Technology Baseline v1.2: Gradle 8.14.9, AGP 8.13.2 (minimum patch bundling R8 8.13.19 required by Kotlin 2.3), Kotlin + Compose compiler plugin 2.3.21, JDK 17, compileSdk/targetSdk 35, minSdk 29, Build-Tools 35.0.0. Compose BOM 2025.03.01 and Activity 1.10.1 retained. Gradle 9 / AGP 9 excluded pending separate compatibility assessment. Toolchain pin only: no functional requirement, acceptance oracle or architecture change.",

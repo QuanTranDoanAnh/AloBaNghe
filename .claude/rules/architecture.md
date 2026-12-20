@@ -9,8 +9,9 @@ Derived from `docs/architecture.md` (current baseline),
 
 `ADR-01..10` are **engineering proposals, not decisions** — spec 04 says so explicitly and
 `docs/architecture.md` repeats it. There is no ADR ledger file. The confirmed decisions are
-`DEC-01`, `DEC-02`, `DEC-03`, `DEC-07`, `DEC-08`, `DEC-09`. `DEC-05`, `DEC-06`, `DEC-10`,
-`DEC-11` are `proposed`. A new architectural decision is recorded as `DEC-12` in
+`DEC-01`, `DEC-02`, `DEC-03`, `DEC-07`, `DEC-08`, `DEC-12`, `DEC-13`. `DEC-05`, `DEC-06` and
+`DEC-10` are `proposed`. `DEC-04`, `DEC-09` and `DEC-11` are `superseded` (by `DEC-08`,
+`DEC-13` and `DEC-12` respectively). A new architectural decision is recorded as `DEC-14` in
 `docs/decisions.json` — never as `ADR-11`.
 
 ## Module and package structure

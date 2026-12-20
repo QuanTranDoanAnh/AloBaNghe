@@ -1,6 +1,6 @@
 # ADR-001 — Retire the Gradle 8.11.1 build baseline
 
-**Status:** proposed · **Decision of record:** `DEC-12` in `docs/decisions.json` · **Date:** 2026-12-20
+**Status:** **accepted** — `DEC-12` confirmed by the owner 2026-12-20, after the baseline was verified by a real build on the physical Y04 · **Decision of record:** `DEC-12` in `docs/decisions.json` · **Date:** 2026-12-20
 **Supersedes:** `DEC-11` (provisional pinned fixture toolchain) · **Change:** `CHG-05` · **Evidence:** `EV-15` · **References:** `REF-22`, `REF-23`, `REF-24`
 
 `DEC-12` is the canonical decision. This document is the narrative behind it. `ADR-01..10` in

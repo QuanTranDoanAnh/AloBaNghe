@@ -62,7 +62,7 @@
     "accessibility user testing",
     "product acceptance"
   ],
-  "next_action": "S-00 is accepted and Q-08 resolved. Next slice per the gate ladder is NOT automatic: S-02/S-03/S-05 are gated on open P0 questions Q-03 (fallback/UNKNOWN policy), Q-04 (KPI and acceptance thresholds) and Q-05 (offline and data-retention policy), all of which need owner answers before planning. G0/PoC-00 is satisfied; G1/PoC-01, G2/PoC-02 and G4/PoC-04 may then run independently once consent and the relevant questions are resolved. Remind owner to disable USB debugging. Do NOT proceed to PoC-01 without instruction.",
+  "next_action": "Governance is now consistent: S-00 accepted, Q-08 resolved, DEC-12 and DEC-13 confirmed, DEC-11 and DEC-09 superseded, USB debugging disabled. Progress requires OWNER ANSWERS, not agent work: Q-03 (fallback/UNKNOWN policy), Q-04 (KPI and acceptance thresholds) and Q-05 (offline and data-retention policy) are open P0 and gate S-02, S-03 and S-05. A referenced open P0 halts a slice, so none of those can be planned yet. G0/PoC-00 is satisfied; G1/PoC-01, G2/PoC-02 and G4/PoC-04 may run independently once consent and the relevant questions are resolved. Do NOT proceed to PoC-01 without instruction.",
   "owner_acceptance": {
     "slice": "S-00",
     "accepted": true,
@@ -82,7 +82,7 @@
   "technology_baseline": {
     "version": "v1.2",
     "decision": "DEC-12",
-    "status": "verified_by_build",
+    "status": "confirmed_by_owner",
     "spec": "docs/technology-baseline-v1.2.md",
     "adr": "docs/adr/ADR-001-retire-gradle-8.11.1.md",
     "pins": {
@@ -97,7 +97,9 @@
       "buildTools": "35.0.0",
       "composeBom": "2025.03.01"
     },
-    "supersedes": "Gradle 8.11.1 baseline in AloBaNghe_05 v1.1 section 3 (end of life; GHSA-586q-8676-p43g Critical, GHSA-882j-w269-vr32 High)"
+    "supersedes": "Gradle 8.11.1 baseline in AloBaNghe_05 v1.1 section 3 (end of life; GHSA-586q-8676-p43g Critical, GHSA-882j-w269-vr32 High)",
+    "confirmed_date": "2026-12-20",
+    "supersedes_status": "DEC-11 now superseded; gap flagged in CHG-08 is closed"
   },
   "device": {
     "identity_confirmed": "Vivo Y04 (ro.vivo.product.release.name=Y04, model V2430)",
@@ -111,7 +113,8 @@
     "soc": "Spreadtrum/UNISOC UMS9230H — assume CPU-only inference, NNAPI not established",
     "vendor_os_label": "RESOLVED: Settings -> About phone reads 'Funtouch OS 15' (owner-read 2026-12-20), corroborating DEC-09. Property reports vos 6.0 (vivo internal skin versioning). Different numbering series; neither inferable from the other. Android release independently 15.",
     "gate_G0_device_identity": "satisfied — this is the Y04, not a fallback device",
-    "decision_of_record": "DEC-13 (confirmed), supersedes DEC-09 (superseded). DEC-13 restates the Y04 as the Phase A reference device, so the owner's device choice remains in force; only the stale verification clause was replaced."
+    "decision_of_record": "DEC-13 (confirmed), supersedes DEC-09 (superseded). DEC-13 restates the Y04 as the Phase A reference device, so the owner's device choice remains in force; only the stale verification clause was replaced.",
+    "usb_debugging": "disabled by owner on the Y04, 2026-12-20, after the probe completed"
   },
   "open_p0": [
     "Q-03",
@@ -170,5 +173,25 @@
     "authorized_by": "owner, 2026-12-20",
     "logged_as": "CHG-08"
   },
-  "known_ledger_gap": "DEC-12 declares supersedes=DEC-11 but DEC-11 is still 'proposed', not 'superseded'. Ledger protocol says to set the old decision to superseded; that was deliberately NOT done because DEC-12 itself is still 'proposed' and flipping DEC-11 first would leave the toolchain with no decision in force. Resolve when the owner confirms DEC-12. Flagged, not silently fixed."
+  "decision_census": {
+    "confirmed": [
+      "DEC-01",
+      "DEC-02",
+      "DEC-03",
+      "DEC-07",
+      "DEC-08",
+      "DEC-12",
+      "DEC-13"
+    ],
+    "proposed": [
+      "DEC-05",
+      "DEC-06",
+      "DEC-10"
+    ],
+    "superseded": {
+      "DEC-04": "by DEC-08",
+      "DEC-09": "by DEC-13",
+      "DEC-11": "by DEC-12"
+    }
+  }
 }

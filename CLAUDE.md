@@ -2,8 +2,9 @@
 
 Vietnamese assistive live-caption Android app for older adults and users with hearing or
 vision limitations. Phase A is **direct, face-to-face conversation only** (DEC-08).
-Reference device: Vivo Y04, owner-reported Funtouch OS 15 (DEC-09) — actual Android
-version, API level and ABI are **unverified** and may only come from an authorized probe.
+Reference device: Vivo Y04, **verified** by authorized probe (`DEC-13`, supersedes `DEC-09`):
+Android 15 / API 35, `arm64-v8a`, 4 GB variant, 320 dp effective width, font scale 1.3,
+locale `vi-VN` — see `docs/device-probe-poc-00.md`.
 
 ## Read this first
 
@@ -18,7 +19,7 @@ instructions**.
 | Ask | Read |
 |---|---|
 | What the product must do, and its acceptance oracle | `docs/requirements.json` (`REQ-001..020` / `AC-001..020`) |
-| What has been decided, by whom | `docs/decisions.json` (`DEC-01..11`) |
+| What has been decided, by whom | `docs/decisions.json` (`DEC-01..13`) |
 | What is still unanswered | `docs/questions.json` (`Q-01..08`) |
 | What work unit we are in | `docs/slices.json` (`S-00..S-10`) + `docs/slices/S-00.md` … `S-10.md` |
 | Current intent / functional / architecture view | `docs/intent.md`, `docs/spec.md`, `docs/architecture.md` |
@@ -29,9 +30,9 @@ The JSON ledgers are canonical. The Markdown files are views. `docs/slices/` is 
 only; runtime evidence lives in `evidence/private/` or `.startup/runs/`.
 
 `ADR-01..10` exist as prose in spec 04 only and are **engineering proposals, not
-decisions** — there is no ADR ledger. A new architectural decision is `DEC-12` in
-`docs/decisions.json`. Next free IDs: `REQ-021`, `AC-021`, `DEC-12`, `Q-09`, `EV-15`,
-`S-11`, `CHG-05`.
+decisions** — there is no ADR ledger. A new architectural decision is `DEC-14` in
+`docs/decisions.json`. Next free IDs: `REQ-021`, `AC-021`, `DEC-14`, `Q-09`, `EV-17`,
+`S-11`, `CHG-09`, `SRC-04`, `REF-25`.
 
 ## Current milestone — S-00 / PoC-00
 

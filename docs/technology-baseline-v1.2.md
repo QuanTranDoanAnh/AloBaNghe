@@ -1,7 +1,7 @@
 # AloBaNghe — Technology Baseline v1.2
 
 **Date:** 2026-12-20 · **Status:** proposed — pins declared, build verification pending
-**Decision:** `DEC-12` (supersedes `DEC-11`) · **Change:** `CHG-05` · **Evidence:** `EV-15` · **References:** `REF-22`, `REF-23`, `REF-24`
+**Status:** **confirmed by the owner 2026-12-20** · **Decision:** `DEC-12` (supersedes `DEC-11`, now superseded) · **Change:** `CHG-05` · **Evidence:** `EV-15` · **References:** `REF-22`, `REF-23`, `REF-24`
 **Rationale:** `docs/adr/ADR-001-retire-gradle-8.11.1.md`
 
 This is a **toolchain addendum**. It supersedes the build-tool pins in

@@ -61,10 +61,10 @@ Canonical: `docs/requirements.json`, `docs/decisions.json`, `docs/questions.json
   with owner/source and decision.
 - Supersession is explicit: set `supersedes` and `affected_requirements` on the new
   decision, set the old one to `superseded`.
-- New architectural decision → `DEC-12` in `docs/decisions.json`. `ADR-xx` is prose in
+- New architectural decision → `DEC-14` in `docs/decisions.json`. `ADR-xx` is prose in
   spec 04 only and creates nothing.
-- Next free IDs: `REQ-021`, `AC-021`, `DEC-12`, `Q-09`, `EV-15`, `S-11`, `CHG-05`,
-  `SRC-03`, `REF-22`.
+- Next free IDs: `REQ-021`, `AC-021`, `DEC-14`, `Q-09`, `EV-17`, `S-11`, `CHG-09`,
+  `SRC-04`, `REF-25`.
 
 ## Invariants asserted by `tools/validate_repo.py`
 
@@ -75,8 +75,10 @@ Breaking any of these fails `spec_structure`. Do not "fix" the validator to pass
 3. `S-04`, `S-08`, `S-10` are never transitive dependencies of `S-09` — Phase B must not
    gate the Phase A release.
 4. `REQ-006` is never in `S-09.requirement_ids`.
-5. `DEC-08` and `DEC-09` stay `confirmed`.
-6. `Q-01` and `Q-02` stay `resolved`; `Q-08` stays `open` until real evidence is reviewed.
+5. `DEC-08` and `DEC-13` stay `confirmed`; `DEC-09` stays `superseded` with
+   `DEC-13.supersedes == "DEC-09"` (the device decision moved to `DEC-13`, it was not dropped).
+6. `Q-01`, `Q-02` and `Q-08` stay `resolved` (`Q-08` resolved by owner on `EV-16`, 2026-12-20;
+   the guard now blocks a silent reopen).
 7. `app/src/main/AndroidManifest.xml` has **zero** `uses-permission` and **zero** `service`.
 8. `ASR-X1` stays `EXCLUDED_PENDING_RIGHTS` in `benchmark/model_candidates.json`.
 9. Exactly five `docs/AloBaNghe_*.md` specifications, with balanced code fences.

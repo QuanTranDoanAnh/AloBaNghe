@@ -44,7 +44,7 @@ proceed on a partial green.
 - **No ledger mutation to pass.** Never edit an `acceptance` oracle, a `status`, a
   threshold, or `docs/archive/v1.0/`.
 - **No technology-stack change.** No version bump, no new dependency, no new module
-  without a recorded decision (`DEC-12`+). Versions belong in `gradle/libs.versions.toml`.
+  without a recorded decision (`DEC-14`+). Versions belong in `gradle/libs.versions.toml`.
 - **No permission, service, audio capture, ASR or speaker code** unless the approved slice
   is specifically about it. `app/src/main/AndroidManifest.xml` keeps zero `uses-permission` and zero
   `service` until a decision says otherwise — and `tools/validate_repo.py` must be updated

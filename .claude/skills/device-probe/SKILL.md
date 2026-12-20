@@ -6,10 +6,14 @@ description: Run the authorized, read-only ADB device probe against the owner's 
 # Device probe
 
 The `device_probe` check of slice `S-00`, and the only sanctioned way to learn the real
-device facts. `DEC-09` records Funtouch OS 15 as an **owner report**, not as proof of
-Android version, API level or ABI. **Do not infer the OS from a storefront listing** — the
-official Y04 VN page lists Android 14 / Funtouch 14, and the PoC spec says explicitly
-*"do NOT assume 35"*.
+device facts. **The S-00 probe has already been run** (2026-12-20, `EV-16`, `DEC-13`): the device is
+confirmed as a Y04 on **Android 15 / API 35 / arm64-v8a**, 4 GB variant, 320 dp effective width,
+font scale 1.3 — see `docs/device-probe-poc-00.md`. Re-probe only to confirm a change or to capture
+a fact that run did not.
+
+**The storefront lesson still stands:** the official Y04 VN page lists Android 14 / Funtouch 14 and
+the real unit is Android 15, so **never infer the OS from a listing** — and never from `ro.vivo.os.*`
+either, which reads `vos 6.0` while Settings reads "Funtouch OS 15". Measure, then label the source.
 
 ## Purpose
 
@@ -72,7 +76,8 @@ assumption.
 - `git check-ignore -v evidence/private/device_profile.json` confirms it is ignored.
 - The reported model actually is a Vivo Y04. **A fallback device does not count as the Y04
   for gate `G0`** — if it is a different device, the probe is evidence about *that* device
-  and `Q-08` stays open.
+  only, it does not satisfy `G0`, and it must not be recorded against `DEC-13` or cited as
+  Y04 evidence.
 - Required fields are present; the script raises if model, API, ABI or RAM is unavailable,
   and that raise is a genuine BLOCKED state.
 
@@ -82,8 +87,9 @@ assumption.
 - Only read-only commands were run.
 - No serial, IMEI, account or personal content appears anywhere in the output or report.
 - The vendor OS label was cross-checked manually, and the source of each fact is labelled.
-- **`Q-08` is reported as still `open`.** It resolves only when the owner reviews the real
-  evidence — never by this skill, and never by an exit code.
+- **`Q-08` is `resolved`** (owner decision 2026-12-20 on `EV-16`). Its ASR-A0 *service capability*
+  clause was never measured and remains PoC-01 scope — do not cite Q-08's resolution as ASR evidence.
+  A future question is never resolved by this skill or by an exit code; only the owner resolves one.
 - Exit code 0 is reported as "the probe ran", not as "the device is compatible".
 
 ## Expected evidence

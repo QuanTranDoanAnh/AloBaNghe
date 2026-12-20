@@ -1,6 +1,6 @@
 # Kotlin and Jetpack Compose
 
-Native Kotlin + Compose, single module (`DEC-11`, proposed; `ADR-01`). Match the style of
+Native Kotlin + Compose, single module (`DEC-12` confirmed, superseding `DEC-11`; `ADR-01`). Match the style of
 `app/src/main/java/vn/alobanghe/poc/` — it is small and deliberate.
 
 ## Text sizing
