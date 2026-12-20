@@ -62,7 +62,7 @@
     "accessibility user testing",
     "product acceptance"
   ],
-  "next_action": "ALL P0 QUESTIONS CLOSED. S-02, S-03 and S-05 are plannable. Recommended next: PLAN S-05 (accessibility / PoC-04) - it needs no ASR, no permissions and no model, it pays down the fixture's known accessibility debt, and its design detail now falls under the agent's delegated authority. S-02 and S-03 are PoC-01/PoC-02 and must NOT be entered without explicit instruction. Still owner-scope: the three-device release matrix. Q-07 (P1) remains open but gates design detail inside S-06/S-09, not their planning.",
+  "next_action": "REQ-017 confirmed, so the S-05 design basis is now fully confirmed (REQ-003/004/005/017). The S-05a plan is presented and awaiting the owner's implementation approval - step 6 of the slice loop is NOT delegated. S-05b (user study) needs consented participants and cannot come from the agent. Do NOT proceed to PoC-01.",
   "owner_acceptance": {
     "slice": "S-00",
     "accepted": true,
@@ -258,5 +258,58 @@
   },
   "open_questions": {
     "Q-07": "P1, open - whether captions display while backgrounded. Gates S-06 and S-09 design detail, not their planning."
+  },
+  "validator_change_3": {
+    "file": "tools/validate_repo.py",
+    "invariant": 1,
+    "change": "Archive-immutability guard SPLIT. Was: acceptance AND status both pinned to docs/archive/v1.0. Now: acceptance pinned UNCONDITIONALLY; status pinned unless an explicit PROMOTED allow-list entry names the exact from->to transition.",
+    "allow_list": {
+      "REQ-017": [
+        "proposed",
+        "confirmed"
+      ]
+    },
+    "rationale": "A governance model in which no proposed requirement can ever be confirmed would freeze the ledger. The real protection is the acceptance ORACLE, which must never move; status must be promotable by the owner. Splitting them strengthens the oracle guard and makes each promotion a visible, reviewable code change rather than a self-certifying data field.",
+    "tested": [
+      "AC-017 oracle weakened -> ERROR",
+      "AC-003 oracle weakened -> ERROR",
+      "REQ-007 off-list promotion -> ERROR",
+      "REQ-018 off-list promotion -> ERROR",
+      "REQ-003 downgrade -> ERROR",
+      "REQ-017 wrong target (deferred) -> ERROR",
+      "REQ-017 proposed->confirmed -> PASS"
+    ],
+    "authorized_by": "owner, 2026-12-20",
+    "logged_as": "CHG-14"
+  },
+  "requirement_census": {
+    "confirmed": "REQ-001..006 + REQ-017",
+    "still_proposed": "REQ-007..016, REQ-018 (REQ-007/009/018 carry owner-confirmed POLICY via DEC-14 but their ledger status is unchanged)",
+    "deferred": "REQ-019, REQ-020"
+  },
+  "s_05": {
+    "status": "planned, plan presented 2026-12-20, AWAITING IMPLEMENTATION APPROVAL",
+    "gates": "dependency gate clear (S-00, S-01 accepted); question gate clear (Q-02/03/04/08 all resolved)",
+    "design_basis": "REQ-003/004/005 confirmed + REQ-017 now confirmed; DEC-02, DEC-13, DEC-14, DEC-15, DEC-16",
+    "scope_split": {
+      "S-05a": "implementation + all participant-free verification (this plan)",
+      "S-05b": "formative user study, 5-8 consented target participants - CANNOT be produced by the agent; needs recruitment, consent and a session protocol"
+    },
+    "planned_work": [
+      "extract 11 Vietnamese literals to res/values/strings.xml (no values-vi: Phase A is Vietnamese-only, duplication is pure cost)",
+      "new vn.alobanghe.poc.ui.theme with spec 03 section 3.2 light AND dark/high-contrast tokens, replacing 8 hex literals",
+      "semantics: heading, contentDescription, stateDescription, merged segments, traversal order, conservative liveRegion (finals announce once, partials never)",
+      "touch/layout assertions: >=80dp primary, >=56dp secondary, 8dp spacing, 16dp edges, adaptive stacking at extreme scale",
+      "NEW CHECK contrast_check: tools/contrast_check.py, stdlib only, WCAG ratios from tokens, >=7:1 transcript and >=4.5:1 critical, both themes; added to .startup/config.json and S-05.checks per the slice's own readiness_note",
+      "manual screenshot matrix on the real Y04 and emulator: 320/360/411/600dp x portrait/landscape x 100/130/200%"
+    ],
+    "out_of_scope": [
+      "ASR, speaker verification, audio, permissions",
+      "feature/conversation package (S-06)",
+      "Family Setup (S-07)",
+      "the user study (S-05b)",
+      "Compose UI / screenshot instrumentation tests - no androidTest source set exists and adding one is a build-config change needing its own decision (DEC-18 if pursued)",
+      "marking S-05 accepted"
+    ]
   }
 }

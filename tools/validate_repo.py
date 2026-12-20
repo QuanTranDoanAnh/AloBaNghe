@@ -16,9 +16,17 @@ sources=idx(load("sources/index.json"),"source"); ev=idx(load("evidence.json"),"
 de=idx(load("decisions.json"),"decision"); q=idx(load("questions.json"),"question")
 req=idx(load("requirements.json"),"requirement"); sl=idx(load("slices.json"),"slice")
 orig=idx(load("archive/v1.0/requirements.json"),"original requirement")
+# Owner-authorized status promotions from the v1.0 archive baseline: id -> (from, to).
+# ACCEPTANCE ORACLES REMAIN IMMUTABLE UNCONDITIONALLY - only the status half is promotable,
+# and only by a transition recorded here. Everything not listed stays pinned to the archive.
+PROMOTED={"REQ-017":("proposed","confirmed")}  # owner 2026-12-20, CHG-14 (S-05 design basis)
 for key,old in orig.items():
     chk(key in req,f"Missing historical requirement {key}")
-    if key in req: chk(req[key]["acceptance"]==old["acceptance"] and req[key]["status"]==old["status"],f"Unexpected change to historical oracle/status {key}")
+    if key in req:
+        chk(req[key]["acceptance"]==old["acceptance"],f"Unexpected change to historical oracle {key}")
+        allowed=PROMOTED.get(key)
+        chk(req[key]["status"]==old["status"] or (allowed is not None and (old["status"],req[key]["status"])==allowed),
+            f"Unexpected change to historical status {key}")
 for key,v in sources.items(): chk((root/v["path"]).is_file(),f"Missing source {key}")
 for key,v in ev.items(): chk(v["source_id"] in sources,f"Broken evidence source {key}")
 for key,r in req.items():

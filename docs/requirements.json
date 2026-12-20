@@ -373,7 +373,7 @@
   },
   {
     "id": "REQ-017",
-    "status": "proposed",
+    "status": "confirmed",
     "priority": "P0",
     "owner": "Product Owner",
     "statement": "Trợ năng font scaling, TalkBack, touch, contrast và real-user test.",
