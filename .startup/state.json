@@ -1,0 +1,71 @@
+{
+  "project": "AloBaNghe",
+  "schema": "alobanghe.startup.state.v1",
+  "reconstructed": true,
+  "reconstructed_note": "Reconstructed from docs/slices.json, docs/questions.json and VALIDATION_REPORT.txt plus measured host facts. Contains no inferred approval.",
+  "phase": "A",
+  "current_slice": "S-00",
+  "current_slice_status": "blocked",
+  "accepted_slices": [
+    "S-01"
+  ],
+  "open_p0_questions": [
+    "Q-03",
+    "Q-04",
+    "Q-05",
+    "Q-08"
+  ],
+  "open_p1_questions": [
+    "Q-07"
+  ],
+  "deferred_questions": [
+    "Q-06"
+  ],
+  "blockers": [
+    {
+      "id": "BLK-01",
+      "check": "android_build",
+      "statement": "No Gradle wrapper and no Gradle on PATH. gradlew, gradle/wrapper/gradle-wrapper.properties and gradle-wrapper.jar are all absent.",
+      "clears_with": "Obtain Gradle 8.11.1, verify the official SHA256, then: gradle wrapper --gradle-version 8.11.1 --distribution-type bin"
+    },
+    {
+      "id": "BLK-02",
+      "check": "device_probe",
+      "statement": "No authorized physical device connected. `adb devices` lists none.",
+      "clears_with": "Owner connects the Vivo Y04 with USB debugging enabled and accepts the RSA prompt manually. A fallback device does not count as Y04 (gate G0)."
+    }
+  ],
+  "verified_checks": {
+    "host_tests": {
+      "result": "PASS",
+      "detail": "11 tests OK",
+      "evidence_class": "HOST_UNIT_TEST_ONLY"
+    },
+    "spec_structure": {
+      "result": "PASS",
+      "detail": "Specs=5, requirements=20, decisions=11, evidence=14, questions=8, slices=11; Open P0 questions=4; Phase A call dependency: none",
+      "evidence_class": "LEDGER_STRUCTURE_ONLY",
+      "note": "Ledger and ID integrity only. Not product acceptance. Unblocked by reconstructing .startup/config.json."
+    },
+    "android_build": {
+      "result": "BLOCKED",
+      "detail": "No Gradle 8.11.1 wrapper; tools/android_check.py exits 2.",
+      "blocker": "BLK-01"
+    },
+    "device_probe": {
+      "result": "BLOCKED",
+      "detail": "adb devices lists no authorized device.",
+      "blocker": "BLK-02"
+    }
+  },
+  "not_executed": [
+    "ASR inference",
+    "speaker verification",
+    "audio capture",
+    "call compatibility",
+    "accessibility user testing",
+    "product acceptance"
+  ],
+  "next_action": "Clear BLK-01, run android_build, then request owner authorization for the device probe. Q-08 resolves only after the owner reviews real device evidence.",
+  "owner_acceptance": "not_inferred"
+}

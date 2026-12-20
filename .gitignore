@@ -1,0 +1,69 @@
+# AloBaNghe — repository ignore rules
+# Intent recorded in evidence/README.md, README.md (repository map) and
+# docs/AloBaNghe_05_Technology_PoC_Specification_v1.1.md §8.
+
+# --- Build outputs and tool caches -------------------------------------
+.gradle/
+build/
+app/build/
+benchmark/build/
+captures/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+local.properties
+
+# --- Python ------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# --- IDE / OS ----------------------------------------------------------
+.DS_Store
+.idea/
+*.iml
+*.hprof
+
+# --- Agent host-specific config (never committed) ----------------------
+# .claude/settings.json, .claude/rules/ and .claude/skills/ ARE committed.
+.claude/settings.local.json
+
+# --- Private evidence: NEVER COMMIT ------------------------------------
+# Raw device profiles, build logs, screenshots of identifiable content,
+# participant records, consent registers and run artefacts stay local.
+# Only redacted aggregates or synthetic data may be checked in.
+evidence/private/*
+!evidence/private/.gitkeep
+.startup/runs/
+
+# --- Audio, transcripts, voice profiles --------------------------------
+*.wav
+*.pcm
+*.opus
+*.m4a
+*.mp3
+*.flac
+*.aac
+*.3gp
+
+# --- Model artefacts (licence + size; see benchmark/model_candidates.json)
+*.onnx
+*.gguf
+*.ggml
+*.tflite
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+
+# --- Secrets -----------------------------------------------------------
+.env
+.env.*
+*.jks
+*.keystore
+keystore.properties
+secrets.properties

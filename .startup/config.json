@@ -1,0 +1,25 @@
+{
+  "project": "AloBaNghe",
+  "schema": "alobanghe.startup.config.v1",
+  "reconstructed": true,
+  "reconstructed_note": "The original startup-engineering .startup/ directory was absent from the extracted repository, which made tools/validate_repo.py raise FileNotFoundError and the spec_structure check unrunnable. Only the four verification_commands keys already referenced by docs/slices.json are defined here. Replace this file with the authoritative toolkit-generated config if it can be recovered. No slice, requirement, decision or acceptance oracle was altered.",
+  "python": "python3",
+  "python_note": "AGENTS.md and CODEX_START.md spell this `python`. On this host both `python` and `python3` resolve to Python 3.12.16, so the two spellings are equivalent; `python3` is used here to be unambiguous.",
+  "run_from": "repository root",
+  "verification_commands": {
+    "host_tests": "python3 -m unittest discover -s tests -v",
+    "spec_structure": "python3 tools/validate_repo.py",
+    "android_build": "python3 tools/android_check.py",
+    "device_probe": "python3 tools/device_probe.py --out evidence/private/device_profile.json"
+  },
+  "command_notes": {
+    "host_tests": "Stdlib only. Must run from repository root: tests/ imports `from tools import ...` via cwd.",
+    "spec_structure": "Ledger/ID integrity only. Not product acceptance.",
+    "android_build": "Requires a real Gradle 8.11.1 wrapper and SDK 35. Reports BLOCKED (exit 2) when absent; BLOCKED is not FAIL.",
+    "device_probe": "Read-only ADB. Requires the owner's authorized, connected physical device. Output is private: evidence/private/ is gitignored."
+  },
+  "evidence_dirs": {
+    "private": "evidence/private",
+    "runs": ".startup/runs"
+  }
+}
