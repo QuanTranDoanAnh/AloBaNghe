@@ -11,10 +11,10 @@ This is a development repository seed with **non-recording** Jetpack Compose sam
    python tools/validate_repo.py
    ```
 3. Git: extracted source is Git-ready (no .git history/remote exported). In this directory run `git init -b main`, review files, `git add .` and commit only after checking ignored/private files. No push without owner choice.
-4. Device & Android toolchain (S-00, owner PC): use Android Studio/JDK17, Platform Tools, SDK platform35, Build Tools35.0.0, trusted Gradle 8.11.1. Configure project SDK via Android Studio (local.properties, ignored) or ANDROID_HOME. Gradle version pins in gradle/libs.versions.toml. Wrapper scripts/JAR NOT bundled since Gradle unavailable in authoring workspace. With verified Gradle installed, generate real wrapper:
+4. Device & Android toolchain (S-00, owner PC): use Android Studio/JDK17, Platform Tools, SDK platform35, Build Tools35.0.0, trusted Gradle 8.14.9 (Baseline v1.2; 8.11.1 is end-of-life). Configure project SDK via Android Studio (local.properties, ignored) or ANDROID_HOME. Gradle version pins in gradle/libs.versions.toml. Wrapper IS now bundled and checksum-verified (Baseline v1.2): `gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar` (SHA-256 `ad16bca4…937e0`) and `gradle-wrapper.properties` with `distributionSha256Sum` pinned — just run `./gradlew`. To regenerate from scratch:
    ```powershell
    gradle --version
-   gradle wrapper --gradle-version 8.11.1 --distribution-type bin
+   gradle wrapper --gradle-version 8.14.9 --distribution-type bin --gradle-distribution-sha256-sum a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff
    .\gradlew.bat --version
    .\gradlew.bat :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
    ```

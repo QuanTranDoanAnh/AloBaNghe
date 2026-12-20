@@ -23,12 +23,6 @@
   ],
   "blockers": [
     {
-      "id": "BLK-01",
-      "check": "android_build",
-      "statement": "No Gradle wrapper and no Gradle on PATH. gradlew, gradle/wrapper/gradle-wrapper.properties and gradle-wrapper.jar are all absent.",
-      "clears_with": "Obtain Gradle 8.11.1, verify the official SHA256, then: gradle wrapper --gradle-version 8.11.1 --distribution-type bin"
-    },
-    {
       "id": "BLK-02",
       "check": "device_probe",
       "statement": "No authorized physical device connected. `adb devices` lists none.",
@@ -48,9 +42,12 @@
       "note": "Ledger and ID integrity only. Not product acceptance. Unblocked by reconstructing .startup/config.json."
     },
     "android_build": {
-      "result": "BLOCKED",
-      "detail": "No Gradle 8.11.1 wrapper; tools/android_check.py exits 2.",
-      "blocker": "BLK-01"
+      "result": "PASS",
+      "detail": ":app:assembleDebug :app:testDebugUnitTest :app:lintDebug BUILD SUCCESSFUL on Gradle 8.14.9 / AGP 8.13.2 / Kotlin 2.3.21 / JDK 17; 53 tasks executed. Unit tests 3/3 PASS (PresentationPolicyTest, first ever execution). Lint 0 errors, 9 warnings (all newer-version advisories or pre-existing fixture gaps).",
+      "evidence_class": "HOST_BUILD_ON_SDK_ONLY",
+      "repo_commit_at_run": "0e660c2",
+      "apk_sha256": "b9b450c0d7dff713b4016ca6b484979939d15176fb625b61623662f50ba03f5b",
+      "note": "Build on host against SDK 35. NOT device install, NOT device compatibility, NOT product acceptance."
     },
     "device_probe": {
       "result": "BLOCKED",
@@ -66,6 +63,26 @@
     "accessibility user testing",
     "product acceptance"
   ],
-  "next_action": "Clear BLK-01, run android_build, then request owner authorization for the device probe. Q-08 resolves only after the owner reviews real device evidence.",
-  "owner_acceptance": "not_inferred"
+  "next_action": "BLK-01 cleared by Technology Baseline v1.2. Remaining blocker is BLK-02: request owner authorization and connect the physical Vivo Y04 for the read-only device probe, then install and manually launch the non-recording fixture. Q-08 resolves only after the owner reviews real device evidence. DEC-12 stays 'proposed' until the owner accepts it.",
+  "owner_acceptance": "not_inferred",
+  "technology_baseline": {
+    "version": "v1.2",
+    "decision": "DEC-12",
+    "status": "verified_by_build",
+    "spec": "docs/technology-baseline-v1.2.md",
+    "adr": "docs/adr/ADR-001-retire-gradle-8.11.1.md",
+    "pins": {
+      "gradle": "8.14.9",
+      "agp": "8.13.2",
+      "kotlin": "2.3.21",
+      "composeCompilerPlugin": "2.3.21",
+      "jdk": "17",
+      "compileSdk": 35,
+      "targetSdk": 35,
+      "minSdk": 29,
+      "buildTools": "35.0.0",
+      "composeBom": "2025.03.01"
+    },
+    "supersedes": "Gradle 8.11.1 baseline in AloBaNghe_05 v1.1 section 3 (end of life; GHSA-586q-8676-p43g Critical, GHSA-882j-w269-vr32 High)"
+  }
 }

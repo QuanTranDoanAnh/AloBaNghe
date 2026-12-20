@@ -15,7 +15,7 @@
   "command_notes": {
     "host_tests": "Stdlib only. Must run from repository root: tests/ imports `from tools import ...` via cwd.",
     "spec_structure": "Ledger/ID integrity only. Not product acceptance.",
-    "android_build": "Requires a real Gradle 8.11.1 wrapper and SDK 35. Reports BLOCKED (exit 2) when absent; BLOCKED is not FAIL.",
+    "android_build": "Requires a real Gradle wrapper (>=8.14.9,<9 per Technology Baseline v1.2 / DEC-12) and SDK 35. Reports BLOCKED (exit 2) when absent; BLOCKED is not FAIL.",
     "device_probe": "Read-only ADB. Requires the owner's authorized, connected physical device. Output is private: evidence/private/ is gitignored."
   },
   "evidence_dirs": {

@@ -13,7 +13,7 @@ and resolves it through the working directory.
 |---|---|---|
 | `host_tests` | `python3 -m unittest discover -s tests -v` | Stdlib only, no pip, no network. Currently 11/11. |
 | `spec_structure` | `python3 tools/validate_repo.py` | Ledger/ID integrity only — **not** product acceptance. |
-| `android_build` | `python3 tools/android_check.py` | Wraps `:app:assembleDebug :app:testDebugUnitTest :app:lintDebug`. Exits 2 BLOCKED without a Gradle 8.11.1 wrapper and an SDK. |
+| `android_build` | `python3 tools/android_check.py` | Wraps `:app:assembleDebug :app:testDebugUnitTest :app:lintDebug`. Enforces Gradle >=8.14.9,<9. Exits 2 BLOCKED without a conforming wrapper and an SDK. |
 | `device_probe` | `python3 tools/device_probe.py --out evidence/private/device_profile.json` | Read-only ADB, authorized physical device only. |
 
 `tools/evaluate.py asr|speaker --manifest … --observations … --out …` scores results

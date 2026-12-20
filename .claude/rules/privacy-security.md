@@ -67,7 +67,7 @@ answer.
 
 ## Network use by the agent
 
-The only sanctioned network fetches in this repository are the **pinned Gradle 8.11.1
+The only sanctioned network fetches in this repository are the **pinned Gradle 8.14.9
 distribution and its published checksum**. `Bash(curl:*)` is `ask`, not denied, solely so
 that authorized step is possible; `Bash(wget:*)` is denied. Never fetch a model artefact,
 never upload audio, transcripts, embeddings, device profiles, or participant data

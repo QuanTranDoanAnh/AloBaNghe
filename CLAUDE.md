@@ -78,8 +78,10 @@ resolve to Python 3.12.16, so either works.
 - **No ASR, speaker verification, audio capture or permission request in S-00.** The
   fixture manifest stays at zero `uses-permission` and zero `service`; `validate_repo.py`
   asserts it.
-- **No technology-stack upgrade.** AGP 8.9.2 / Kotlin 2.1.20 / Compose BOM 2025.03.01 /
-  compileSdk 35 / Gradle 8.11.1 are pinned. A newer SDK or build-tools being installed
+- **No technology-stack upgrade.** Technology Baseline **v1.2** (`DEC-12`): Gradle 8.14.9 /
+  AGP 8.13.2 / Kotlin + Compose compiler 2.3.21 / Compose BOM 2025.03.01 / compileSdk 35 /
+  JDK 17 are pinned — see `docs/technology-baseline-v1.2.md`. Gradle 9 and AGP 9 are out of
+  scope pending a separate assessment. A newer SDK or build-tools being installed
   locally is not permission to adopt it.
 - **No `git push`, no remote, no auto-commit.** Stage and show the diff; wait.
 - **No slice marked accepted, and no requirement, acceptance oracle, threshold or

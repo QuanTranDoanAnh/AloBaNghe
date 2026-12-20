@@ -72,9 +72,9 @@ cloud service. Versioned artefact/hash manifest; never raw data in a log.
 
 | Component | Pin | Where |
 |---|---|---|
-| Gradle wrapper | **8.11.1** | `gradle/wrapper/gradle-wrapper.properties` (to be generated) |
-| Android Gradle Plugin | **8.9.2** | `gradle/libs.versions.toml` |
-| Kotlin + Compose plugin | **2.1.20** | `gradle/libs.versions.toml` |
+| Gradle wrapper | **8.14.9** | `gradle/wrapper/gradle-wrapper.properties` (`distributionSha256Sum` pinned) |
+| Android Gradle Plugin | **8.13.2** | `gradle/libs.versions.toml` |
+| Kotlin + Compose plugin | **2.3.21** | `gradle/libs.versions.toml` |
 | Compose BOM | **2025.03.01** | `gradle/libs.versions.toml` |
 | Activity Compose | **1.10.1** | `gradle/libs.versions.toml` |
 | JUnit | **4.13.2** | `gradle/libs.versions.toml` |
@@ -85,8 +85,10 @@ cloud service. Versioned artefact/hash manifest; never raw data in a log.
 
 These are a conservative selection for an API 35 prototype — **not** a Play release target.
 `android-37.0`, `build-tools 36.0.0` and the NDK are installed on this machine; their
-presence is **not** permission to adopt them. AGP 8.9.2 requires Gradle ≥ 8.11.1, and
-`tools/android_check.py` gates on the literal string `Gradle 8.11.1`.
+presence is **not** permission to adopt them. AGP 8.13 requires Gradle ≥ 8.13 and JDK 17, and
+`tools/android_check.py` enforces Gradle **≥ 8.14.9 and < 9.0.0**. AGP 8.13.2 specifically is the
+minimum patch bundling R8 8.13.19, which Kotlin 2.3 requires — do not drop to 8.13.0.
+**Gradle 9 / AGP 9 are out of scope** pending a separate compatibility assessment (`DEC-12`).
 
 **No version change, no new dependency, and no new module without a recorded decision.**
 All pins live in the version catalog; declare them there, never inline in a build script.

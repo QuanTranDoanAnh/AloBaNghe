@@ -96,5 +96,12 @@
     "locator": "REF-18..20",
     "kind": "proposal",
     "statement": "AGP 8.9.2, Gradle 8.11.1, JDK17, SDK35, Kotlin2.1.20/Compose fixture toolchain; verify dependency/build in real environment."
+  },
+  {
+    "id": "EV-15",
+    "source_id": "SRC-02",
+    "locator": "REF-22..24",
+    "kind": "direct",
+    "statement": "Gradle 8.11.1 is End of life and inside the affected range of GHSA-586q-8676-p43g (>=5.3,<=8.14.8) and GHSA-882j-w269-vr32 (>=8.1,<=8.14.8); both patched in 8.14.9. AGP 8.13 requires Gradle 8.13+/JDK17/Build-Tools 35.0.0 and supports up to API 36.1; AGP 8.13.2 bundles R8 8.13.19 which Kotlin 2.3 requires; KGP 2.3.21 supports Gradle 7.6.3-9.3.0 and AGP 8.2.2-9.0.0. Compose BOM 2025.03.01 compatibility with the Kotlin 2.3.21 Compose compiler is NOT documented and must be verified by an actual build."
   }
 ]
