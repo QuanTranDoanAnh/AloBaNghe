@@ -1,6 +1,6 @@
 # Q-05 proposal — offline requirement and data-retention policy
 
-**Status:** proposed (`DEC-17`) · **Date:** 2026-12-20 · **Author:** Engineering under delegated
+**Status:** **confirmed as amended by the owner 2026-12-20** (`DEC-17`) · **Date:** 2026-12-20 · **Author:** Engineering under delegated
 design authority · **Owner action:** one confirmation, or corrections
 
 Q-05 asks whether offline is mandatory once the model is installed, and what the data policy
@@ -43,13 +43,31 @@ device profiles, participant data — including to any coding-agent or developer
 | Audio PCM | RAM only, bounded ring buffer | **none** — wiped at flush, at stop, and on process death. **Never written to disk.** |
 | Transcript segments | RAM only, session lifetime | **none persisted** — cleared on stop and on backgrounding (Phase A is foreground-only, `ADR-08`) |
 | Voice profile | App-private, Keystore-backed AEAD, excluded from backup | **until the user deletes it** — deletion purges derived caches synchronously and renders profile and cache immediately unusable (`AC-018`) |
-| Diagnostic logs | Local only, non-content | **7-day rotation, ≤5 MB cap** — never audio, transcript text or embeddings |
-| Research / benchmark data | `evidence/private/` only, consent-scoped, pseudonymous IDs | **destroyed within 90 days** of the gate decision it supports, or immediately on withdrawal of consent |
+| Diagnostic logs | Local only, non-content | **2-day rotation, ≤5 MB cap** — never audio, transcript text or embeddings |
+| User-captured content *(not in Phase A)* | App-private | **≤2 days, deleted automatically** |
+| Research / benchmark evidence *(dev-side, not on device)* | `evidence/private/` only, consent-scoped, pseudonymous IDs | **destroyed within 30 days** of the gate decision it supports, or immediately on withdrawal of consent |
 
-The 7-day/5 MB log window and the 90-day research window are the two genuinely new numbers
-here; everything else restates `REQ-010`, `REQ-012` and `REQ-018`. Both are proposed as
-defensible minima for diagnosis and for gate reproducibility respectively, and both are cheap
-to shorten if the owner prefers.
+## 3a. The owner's 2-day retention rule
+
+> *"The app should only need to store data for 2 days then delete the stored data. The app
+> serves mostly immediate conversation so no needs to store data for a long time."*
+> — owner, 2026-12-20
+
+Applied as a **ceiling, not a floor**. Audio PCM and transcripts stay at **zero** retention;
+the 2-day rule did not relax them, and reading it as permission to start persisting would
+invert the owner's intent.
+
+**Two exceptions, flagged for correction rather than decided silently:**
+
+1. **The opt-in voice profile persists until the user deletes it.** A 2-day auto-delete would
+   force re-enrollment every two days and destroy the feature `REQ-018` approves. This is
+   user-controlled data held at explicit request, not incidental storage.
+2. **Development-side gate evidence is tightened to 30 days, not 2.** `evidence/private/` is
+   not app storage and is not on the user's device. Destroying it after 2 days would break the
+   reproducibility `AGENTS.md` requires — the owner could not review a gate decision a week
+   after it was taken. 30 days honours the principle while keeping review possible.
+
+Both exceptions are the owner's to overrule.
 
 `android:allowBackup="false"` is **already set** in the fixture manifest, so profile exclusion
 from backup is structurally true today rather than aspirational.

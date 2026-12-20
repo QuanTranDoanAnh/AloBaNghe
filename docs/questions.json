@@ -45,7 +45,7 @@
   },
   {
     "id": "Q-04",
-    "status": "open",
+    "status": "resolved",
     "priority": "P0",
     "owner": "Product Owner + Engineering Lead",
     "question": "Chốt KPI WER/CER/latency, denominator speaker false shrink, và acceptance thresholds sau PoC; cần bao nhiêu thiết bị/người dùng?",
@@ -55,11 +55,11 @@
       "REQ-016",
       "REQ-017"
     ],
-    "pending_proposal": "DEC-16 (proposed) answers this question in full; see docs/proposals/Q-04-acceptance-thresholds.md. Status stays OPEN until the owner confirms or corrects. The agent does not resolve a question with measurement, legal or privacy consequence under the design-authority delegation."
+    "resolution": "Resolved by owner confirmation 2026-12-20 of DEC-16 as proposed, with no corrections. Acceptance thresholds, the false-shrink denominator, sample sizes and the three argued deviations (final latency p95 2.5s, first partial 1.5s, peak PSS 350MB/450MB) all stand as written. The three-device release matrix remains FLAGGED OWNER SCOPE and is still not decided; until it is, Phase A release claims are scoped to the Vivo Y04 alone. See docs/proposals/Q-04-acceptance-thresholds.md."
   },
   {
     "id": "Q-05",
-    "status": "open",
+    "status": "resolved",
     "priority": "P0",
     "owner": "Product Owner + Engineering Lead",
     "question": "Offline bắt buộc sau cài model và chính sách dữ liệu: không lịch sử/audio persist mặc định, chỉ model download, no cloud?",
@@ -68,7 +68,7 @@
       "REQ-012",
       "REQ-018"
     ],
-    "pending_proposal": "DEC-17 (proposed) answers this question in full; see docs/proposals/Q-05-offline-and-data-policy.md. Status stays OPEN until the owner confirms or corrects. The agent does not resolve a question with measurement, legal or privacy consequence under the design-authority delegation."
+    "resolution": "Resolved by owner confirmation 2026-12-20 of DEC-17 AS AMENDED. Offline is mandatory once the pack is installed; exactly one sanctioned network purpose (pack download, checksum and licence verified, never mid-session); Phase A persists nothing. Owner amended retention to a 2-DAY CEILING on app-stored data, replacing the proposed 7-day log window. Audio and transcripts stay at ZERO retention - the ceiling did not relax them. Two exceptions are recorded and remain the owner's to overrule: the opt-in voice profile persists until the user deletes it, and development-side gate evidence in evidence/private is tightened to 30 days rather than 2 to preserve gate reproducibility. See docs/proposals/Q-05-offline-and-data-policy.md."
   },
   {
     "id": "Q-06",

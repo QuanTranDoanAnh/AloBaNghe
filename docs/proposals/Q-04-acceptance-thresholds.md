@@ -1,6 +1,6 @@
 # Q-04 proposal — KPIs, false-shrink denominator, acceptance thresholds, sample sizes
 
-**Status:** proposed (`DEC-16`) · **Date:** 2026-12-20 · **Author:** Engineering under delegated
+**Status:** **confirmed by the owner 2026-12-20** (`DEC-16`) · **Date:** 2026-12-20 · **Author:** Engineering under delegated
 design authority · **Owner action:** one confirmation, or corrections
 
 PoC v1.1 §4.4 already carries threshold *hypotheses* and states "Q-04 owner gate before
@@ -101,7 +101,8 @@ behaviour across the ABI, accelerator and memory diversity of the target market,
 is an unusually constrained part.
 
 **This expands scope and cost, so it is the owner's call, not mine** — it is proposed, not
-decided. If the owner declines, Phase A release claims must be explicitly scoped to the Y04.
+decided, and it remained undecided when the owner confirmed DEC-16. **Until it is decided,
+Phase A release claims are scoped to the Vivo Y04 alone.** If the owner declines, Phase A release claims must be explicitly scoped to the Y04.
 
 ## 7. Not in scope
 

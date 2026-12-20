@@ -34,6 +34,23 @@ answer.
   text, or embeddings in logs, analytics, or crash reports.
 - No training on user data. No medical, diagnostic, or emergency claims anywhere.
 
+## Retention — confirmed policy (`DEC-17`, owner 2026-12-20)
+
+**The app stores data for at most 2 days, then deletes it.** The product serves immediate
+conversation; there is no long-storage need. Treat this as a **ceiling, not a floor**.
+
+| Data | Retention |
+|---|---|
+| Audio PCM | **none** — RAM-only bounded buffer, wiped at flush, stop and process death; never written to disk |
+| Transcript segments | **none persisted** — RAM-only, cleared on stop and on backgrounding |
+| User-captured content | **≤2 days, auto-deleted** — and no save/export feature ships in Phase A at all |
+| Diagnostic logs | **≤2 days**, ≤5 MB cap, non-content only |
+| Voice profile | **until the user deletes it** — exception: user-controlled opt-in data (`REQ-018`); deletion purges derived caches synchronously |
+| Gate evidence in `evidence/private/` | **≤30 days** after the gate decision, or immediately on consent withdrawal — exception: dev-side, not app storage, kept long enough for gate review |
+
+Zero-retention items are **not** relaxed to 2 days. Reading the ceiling as permission to begin
+persisting inverts its intent.
+
 ## Permissions and platform boundaries
 
 - The fixture manifest has **zero `uses-permission` and zero `service`**, and

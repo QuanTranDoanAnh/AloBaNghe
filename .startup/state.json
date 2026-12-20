@@ -62,7 +62,7 @@
     "accessibility user testing",
     "product acceptance"
   ],
-  "next_action": "Q-04 and Q-05 are answered as complete proposals (DEC-16, DEC-17) rather than returned as questions. Both await ONE owner confirmation each; the questions stay open until then because measurement, legal and privacy consequence is reserved to the owner under the design-authority delegation. Confirming DEC-16 resolves Q-04 and makes S-05 plannable. Worth the owner's eye specifically: the final-latency relaxation to 2.5s, the PSS tightening to 350MB, and the 3-device release matrix flagged as owner scope. Do NOT proceed to PoC-01 without instruction.",
+  "next_action": "ALL P0 QUESTIONS CLOSED. S-02, S-03 and S-05 are plannable. Recommended next: PLAN S-05 (accessibility / PoC-04) - it needs no ASR, no permissions and no model, it pays down the fixture's known accessibility debt, and its design detail now falls under the agent's delegated authority. S-02 and S-03 are PoC-01/PoC-02 and must NOT be entered without explicit instruction. Still owner-scope: the three-device release matrix. Q-07 (P1) remains open but gates design detail inside S-06/S-09, not their planning.",
   "owner_acceptance": {
     "slice": "S-00",
     "accepted": true,
@@ -116,10 +116,7 @@
     "decision_of_record": "DEC-13 (confirmed), supersedes DEC-09 (superseded). DEC-13 restates the Y04 as the Phase A reference device, so the owner's device choice remains in force; only the stale verification clause was replaced.",
     "usb_debugging": "disabled by owner on the Y04, 2026-12-20, after the probe completed"
   },
-  "open_p0": [
-    "Q-04",
-    "Q-05"
-  ],
+  "open_p0": [],
   "fixture_install": {
     "status": "INSTALLED_AND_LAUNCHED",
     "approved_by_owner": true,
@@ -182,7 +179,9 @@
       "DEC-12",
       "DEC-13",
       "DEC-14",
-      "DEC-15"
+      "DEC-15",
+      "DEC-16",
+      "DEC-17"
     ],
     "proposed": [
       "DEC-05",
@@ -213,13 +212,20 @@
     "requirement_statuses_unchanged": "REQ-007/009/018 remain 'proposed' and are pinned by the docs/archive/v1.0 immutability guard. DEC-14 confirms their policy content, not their ledger status. Promoting them is a separate owner act that would require a third validator guard change."
   },
   "slice_gating": {
-    "S-05": "gated on Q-04 ALONE - the closest slice to plannable",
-    "S-02": "Q-04 + Q-05",
-    "S-03": "Q-04 + Q-05",
-    "S-06": "Q-04 + S-02/S-03/S-05",
-    "S-07": "Q-05 + S-06",
-    "S-09": "Q-04 + Q-05 + S-07",
-    "S-04/S-08/S-10": "upstream slices only"
+    "plannable_now": [
+      "S-02",
+      "S-03",
+      "S-05"
+    ],
+    "halted_on_upstream_slices_only": [
+      "S-04",
+      "S-06",
+      "S-07",
+      "S-08",
+      "S-09",
+      "S-10"
+    ],
+    "note": "All P0 questions are resolved; no slice is question-gated any more. S-02 (ASR) and S-03 (speaker) are PoC-01/PoC-02 work and the owner instructed not to enter PoC-01 without instruction. S-05 (accessibility, PoC-04) needs no ASR and is the natural next slice."
   },
   "design_authority": {
     "delegated": "2026-12-20 by owner",
@@ -234,26 +240,23 @@
     "policy_questions": "For product policy with legal, privacy or measurement consequence (Q-04 thresholds, Q-05 retention): do not block. Propose a complete reasoned default, record it as proposed, flag it.",
     "not_a_design_variable": "The fail-safe invariant (OTHER/UNKNOWN always large) is REQ-004/005/007/018 and DEC-14. No design judgment may trade it away."
   },
-  "pending_owner_confirmation": {
-    "DEC-16": {
-      "question": "Q-04",
-      "doc": "docs/proposals/Q-04-acceptance-thresholds.md",
-      "deviations_needing_a_look": [
-        "final latency p95 relaxed 1.5s -> 2.5s (CPU-only UNISOC UMS9230H)",
-        "first meaningful partial relaxed 1.0s -> 1.5s, N/A for endpointed engines",
-        "peak app PSS tightened 500MB -> 350MB p95 / 450MB absolute (~1.1 GiB free measured)"
-      ],
-      "owner_scope_flagged": "3-device release matrix (Y04 + mid-range + minSdk-29-era) expands scope; if declined, Phase A claims scope to the Y04 alone",
-      "unblocks": "confirming DEC-16 resolves Q-04 and makes S-05 plannable (S-05 is gated on Q-04 alone)"
+  "retention_policy": {
+    "rule": "App stores data for at most 2 days, then deletes it (owner 2026-12-20, DEC-17).",
+    "applied_as": "CEILING, not a floor. Zero-retention items are NOT relaxed to 2 days.",
+    "table": {
+      "audio_pcm": "none - RAM only, never on disk",
+      "transcript": "none persisted",
+      "user_captured_content": "<=2 days auto-deleted; no save/export feature in Phase A at all",
+      "diagnostic_logs": "<=2 days, <=5MB, non-content",
+      "voice_profile": "until user deletes - EXCEPTION, user-controlled opt-in data per REQ-018",
+      "gate_evidence_evidence_private": "<=30 days after the gate decision - EXCEPTION, dev-side not app storage, preserves AGENTS.md reproducibility"
     },
-    "DEC-17": {
-      "question": "Q-05",
-      "doc": "docs/proposals/Q-05-offline-and-data-policy.md",
-      "new_numbers_only": [
-        "diagnostic logs: 7-day rotation, <=5MB cap",
-        "research/benchmark data: destroyed within 90 days of the gate decision, or immediately on consent withdrawal"
-      ],
-      "everything_else": "restates REQ-010 / REQ-012 / REQ-018 and existing privacy rules"
-    }
+    "exceptions_are_owner_overrulable": true
+  },
+  "undecided_owner_scope": {
+    "three_device_release_matrix": "Proposed in DEC-16, NOT decided. Until decided, Phase A release claims are scoped to the Vivo Y04 alone. Y04 + mid-range Snapdragon/MediaTek 4-6GB + a minSdk-29-era device."
+  },
+  "open_questions": {
+    "Q-07": "P1, open - whether captions display while backgrounded. Gates S-06 and S-09 design detail, not their planning."
   }
 }
