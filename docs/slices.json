@@ -220,7 +220,8 @@
     "checks": [
       "host_tests",
       "spec_structure",
-      "android_build"
+      "android_build",
+      "contrast_check"
     ],
     "acceptance_method": "Fixture/screenshots + observed target users",
     "readiness_note": "Planned. Relevant proposed requirements/P0 decisions, hardware and prerequisites must be resolved; host checks alone not sufficient. Add real slice-specific Android/evaluation test commands before ready.",

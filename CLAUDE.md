@@ -30,9 +30,9 @@ The JSON ledgers are canonical. The Markdown files are views. `docs/slices/` is 
 only; runtime evidence lives in `evidence/private/` or `.startup/runs/`.
 
 `ADR-01..10` exist as prose in spec 04 only and are **engineering proposals, not
-decisions** — there is no ADR ledger. A new architectural decision is `DEC-16` in
-`docs/decisions.json`. Next free IDs: `REQ-021`, `AC-021`, `DEC-16`, `Q-09`, `EV-17`,
-`S-11`, `CHG-12`, `SRC-04`, `REF-25`.
+decisions** — there is no ADR ledger. A new architectural decision is `DEC-19` in
+`docs/decisions.json`. Next free IDs: `REQ-021`, `AC-021`, `DEC-19`, `Q-09`, `EV-17`,
+`S-11`, `CHG-16`, `SRC-04`, `REF-25`.
 
 ## Current milestone — S-00 / PoC-00
 

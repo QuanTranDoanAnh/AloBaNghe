@@ -96,9 +96,9 @@ Canonical: `docs/requirements.json`, `docs/decisions.json`, `docs/questions.json
   with owner/source and decision.
 - Supersession is explicit: set `supersedes` and `affected_requirements` on the new
   decision, set the old one to `superseded`.
-- New architectural decision → `DEC-16` in `docs/decisions.json`. `ADR-xx` is prose in
+- New architectural decision → `DEC-19` in `docs/decisions.json`. `ADR-xx` is prose in
   spec 04 only and creates nothing.
-- Next free IDs: `REQ-021`, `AC-021`, `DEC-16`, `Q-09`, `EV-17`, `S-11`, `CHG-12`,
+- Next free IDs: `REQ-021`, `AC-021`, `DEC-19`, `Q-09`, `EV-17`, `S-11`, `CHG-16`,
   `SRC-04`, `REF-25`.
 
 ## Invariants asserted by `tools/validate_repo.py`

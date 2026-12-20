@@ -43,9 +43,11 @@ Native Kotlin + Compose, single module (`DEC-12` confirmed, superseding `DEC-11`
 ## Strings and theming
 
 - **New user-facing copy goes in `app/src/main/res/values/strings.xml`**, not inline in Kotlin.
-  *Known debt:* all current Vietnamese copy is hard-coded in `MainActivity.kt` and
-  `PresentationPolicy.label()`, and there is no `values-vi/`. That is S-05 work — record
-  it, do not silently refactor it during an unrelated slice.
+  Resolved in S-05a: all Vietnamese copy now lives in `strings.xml`, and `core/` no longer
+  carries user-facing text — `PresentationPolicy.labelKey()` returns a `SpeakerLabel` enum
+  that the UI maps to a string resource. There is deliberately **no `values-vi/`**: Phase A
+  is Vietnamese-only, so Vietnamese is the default resource set and a parallel `values-vi/`
+  would duplicate every string for no behavioural gain.
 - Prefer design tokens over new literal hex. The fixture's colours are proposals that have
   **not** been contrast-verified as rendered; adding more raw hex increases the debt.
   Token names are in spec 03 §3.2.

@@ -1,3 +1,38 @@
 <resources>
+    <!-- Phase A is Vietnamese-only (DEC-02 target users), so Vietnamese is the DEFAULT
+         resource set. A values-vi/ duplicating this adds maintenance cost and no behaviour. -->
     <string name="app_name">AloBaNghe PoC</string>
+
+    <!-- Fixture honesty banner. Must stay visible and unambiguous. -->
+    <string name="fixture_title">AloBaNghe</string>
+    <string name="fixture_banner">MẪU GIAO DIỆN — Không thu âm</string>
+    <string name="fixture_banner_description">Đây chỉ là mẫu giao diện. Ứng dụng không thu âm.</string>
+
+    <!-- Home -->
+    <string name="home_intro">Xem thử lời nói dạng chữ lớn.</string>
+    <string name="action_open_sample">Xem hội thoại mẫu</string>
+
+    <!-- Conversation sample -->
+    <string name="action_back_home">Về trang chủ</string>
+    <string name="action_close_sample">Đóng hội thoại mẫu</string>
+    <string name="action_text_smaller">Chữ nhỏ hơn (A−)</string>
+    <string name="action_text_larger">Chữ lớn hơn (A+)</string>
+    <!-- Screen-reader labels required verbatim by spec 03 section 3.3 -->
+    <string name="action_text_smaller_description">Chữ nhỏ hơn</string>
+    <string name="action_text_larger_description">Chữ lớn hơn</string>
+    <string name="text_size_state">Cỡ chữ %1$d</string>
+
+    <!-- Speaker labels: SpeakerLabel enum -> copy -->
+    <string name="speaker_owner_confirmed">Tôi</string>
+    <string name="speaker_other">Người đối diện</string>
+    <string name="speaker_unknown">Chưa rõ người nói</string>
+
+    <!-- Sample conversation content (fixture only, not real speech) -->
+    <string name="sample_f1">Bà ơi, chiều nay con qua nhà thăm bà nhé.</string>
+    <string name="sample_f2">Mấy giờ con qua?</string>
+    <string name="sample_f3">Khoảng 5 giờ chiều bà nhé. Con mua cơm cho bà luôn.</string>
+    <string name="sample_f4">Bà đừng đi chợ nhé.</string>
+
+    <!-- Section headings for screen-reader traversal -->
+    <string name="heading_conversation">Hội thoại mẫu</string>
 </resources>

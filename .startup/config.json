@@ -10,7 +10,8 @@
     "host_tests": "python3 -m unittest discover -s tests -v",
     "spec_structure": "python3 tools/validate_repo.py",
     "android_build": "python3 tools/android_check.py",
-    "device_probe": "python3 tools/device_probe.py --out evidence/private/device_profile.json"
+    "device_probe": "python3 tools/device_probe.py --out evidence/private/device_profile.json",
+    "contrast_check": "python3 tools/contrast_check.py"
   },
   "command_notes": {
     "host_tests": "Stdlib only. Must run from repository root: tests/ imports `from tools import ...` via cwd.",

@@ -62,7 +62,7 @@
     "accessibility user testing",
     "product acceptance"
   ],
-  "next_action": "REQ-017 confirmed, so the S-05 design basis is now fully confirmed (REQ-003/004/005/017). The S-05a plan is presented and awaiting the owner's implementation approval - step 6 of the slice loop is NOT delegated. S-05b (user study) needs consented participants and cannot come from the agent. Do NOT proceed to PoC-01.",
+  "next_action": "S-05a is implemented and staged on branch feature/s-05a-accessibility, NOT committed and NOT pushed (git push is denied by .claude/settings.json and by the CLAUDE.md hard stop). Remaining for S-05: on-device TalkBack + screenshot matrix (needs USB debugging re-enabled), then S-05b user study (needs consented participants). Only the owner marks S-05 accepted.",
   "owner_acceptance": {
     "slice": "S-00",
     "accepted": true,
@@ -288,7 +288,7 @@
     "deferred": "REQ-019, REQ-020"
   },
   "s_05": {
-    "status": "planned, plan presented 2026-12-20, AWAITING IMPLEMENTATION APPROVAL",
+    "status": "S-05a IMPLEMENTED and verified by participant-free checks, 2026-12-20. NOT owner-accepted. S-05 ledger status remains 'planned'.",
     "gates": "dependency gate clear (S-00, S-01 accepted); question gate clear (Q-02/03/04/08 all resolved)",
     "design_basis": "REQ-003/004/005 confirmed + REQ-017 now confirmed; DEC-02, DEC-13, DEC-14, DEC-15, DEC-16",
     "scope_split": {
@@ -310,6 +310,32 @@
       "the user study (S-05b)",
       "Compose UI / screenshot instrumentation tests - no androidTest source set exists and adding one is a build-config change needing its own decision (DEC-18 if pursued)",
       "marking S-05 accepted"
-    ]
+    ],
+    "s_05a_done": {
+      "files": [
+        "app/src/main/res/values/strings.xml (21 strings)",
+        "app/src/main/java/vn/alobanghe/poc/ui/theme/{Tokens,Type,Theme}.kt (new)",
+        "app/src/main/java/vn/alobanghe/poc/MainActivity.kt (semantics + resources + theme)",
+        "app/src/main/java/vn/alobanghe/poc/core/PresentationPolicy.kt (labelKey/SpeakerLabel)",
+        "tools/contrast_check.py + tests/test_contrast_check.py (new)",
+        ".startup/config.json + docs/slices.json (contrast_check key)"
+      ],
+      "verified": {
+        "contrast_check": "PASS 16/16 pairs, both schemes, worst 6.47:1 vs 4.5:1 target",
+        "host_tests": "PASS 19/19 (was 11)",
+        "spec_structure": "PASS",
+        "android_build": "PASS - BUILD SUCCESSFUL, Kotlin unit 6/6 (was 3), lint 0 errors / 9 warnings"
+      },
+      "fail_safe_invariant": "UNCHANGED. PresentationPolicy.isSecondary() byte-identical. 3 new tests assert labelKey() agrees with isSecondary() across every SpeakerRole x isFinal x reliableOwnerEvidence combination.",
+      "decisions": "DEC-18 (confirmed under delegated design authority), CHG-15",
+      "NOT_done": [
+        "UX-G01..G08: none evaluated. Token contrast is NOT UX-G04.",
+        "UX-G05 TalkBack / switch access: NOT_TESTED - semantics written but never exercised by a screen reader",
+        "UX-G03 screenshot matrix 320/360/411/600dp x orientation x 100/130/200%: NOT_TESTED",
+        "UX-G08 / AC-003 / AC-017 real-user evidence: that is S-05b, needs consented participants",
+        "On-device verification of any kind: USB debugging was disabled by the owner after PoC-00",
+        "No androidTest source set, so none of the above is automated (DEC-19 candidate)"
+      ]
+    }
   }
 }

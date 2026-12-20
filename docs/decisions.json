@@ -159,5 +159,12 @@
       "REQ-012",
       "REQ-018"
     ]
+  },
+  {
+    "id": "DEC-18",
+    "status": "confirmed",
+    "actor": "Agent (delegated design authority, owner 2026-12-20)",
+    "locator": "docs/slices/S-05.md; app/src/main/java/vn/alobanghe/poc/ui/theme/; tools/contrast_check.py",
+    "statement": "S-05a accessibility design decisions, taken under the design authority the owner delegated on 2026-12-20. (1) NO values-vi/: Phase A is Vietnamese-only per DEC-02, so Vietnamese is the DEFAULT resource set; a parallel values-vi/ would duplicate every string for no behavioural gain and would drift. (2) Dark scheme DOUBLES AS the high-contrast scheme, per spec 03 section 3.2 which specifies one dark column. (3) NO dynamic colour / Material You: wallpaper-derived colours would override the contrast-verified palette with values tools/contrast_check.py cannot assert. (4) Each caption is ONE MERGED semantics node reading 'speaker: words', so TalkBack never reads the role label as an orphan and speaker identity is carried in TEXT rather than only colour, alignment and size (AC-004). (5) NO liveRegion on transcript content or on the static honesty banner: spec 03 section 5 requires status announced once and forbids auto-reading every partial, which is also a privacy leak and feeds back into the microphone. (6) PresentationPolicy.label() REPLACED by labelKey() returning a SpeakerLabel enum, so core/ holds no Android types and no user-facing copy; the UI maps the enum to a string resource. The fail-safe invariant is untouched: isSecondary() is byte-identical and labelKey() is asserted to agree with it across every role x isFinal x evidence combination. (7) NEW CHECK KEY contrast_check (tools/contrast_check.py, stdlib only) asserts WCAG ratios from the token values in both schemes; 16/16 pairs pass, worst case 6.47:1 against a 4.5:1 target. This is a TOKEN-LEVEL check and is explicitly NOT UX-G04, which needs as-rendered evidence on a device."
   }
 ]

@@ -106,10 +106,24 @@ satisfaction. **Do not assume standard font sizes work without testing.**
 - No automatic TTS, and no LLM rewriting of real speech.
 - A screenshot alone never establishes effectiveness.
 
-## Known debt in the current fixture (S-05 scope — record, do not silently fix)
+## Fixture status after S-05a
 
-Zero `Modifier.semantics`, `contentDescription`, `heading()`, `stateDescription` or
-`liveRegion` anywhere in the codebase. "A−" uses U+2212 inside the label with no separate
-accessible label. Speaker identity is conveyed by colour, alignment and size, with
-`PresentationPolicy.label()` as the only non-visual cue. Colours are unverified literals.
-No dark or high-contrast theme. No `values-vi`.
+**Addressed in S-05a** (implementation only — not owner-accepted, and no UX gate has passed):
+`semantics` with `heading()`, `contentDescription` and `stateDescription` is in place; each
+caption is one merged node reading "speaker: words", so identity is carried in **text**, not
+only colour, alignment and size; A+ / A− carry the spec's required labels "Chữ lớn hơn" /
+"Chữ nhỏ hơn" and announce the resulting size as state; copy is in `strings.xml`; the palette
+is a token set in `ui/theme/` with light **and** dark/high-contrast schemes, and
+`tools/contrast_check.py` asserts every pair (16/16 pass, worst 6.47:1 against a 4.5:1 target).
+
+**Still open — do not describe any of these as done:**
+
+- **No `UX-G01..G08` gate has been evaluated.** Token-level contrast passing is *not* `UX-G04`;
+  it checks hex values, not rendered pixels.
+- **No TalkBack run, no switch-access run** — `UX-G05` is `NOT_TESTED`. The semantics code is
+  written but unexercised by a screen reader.
+- **No screenshot matrix.** Widths 320/360/411/600dp × orientation × 100/130/200% is unrun.
+- **No real-user evidence** (`UX-G08`, `AC-003`, `AC-017`) — that is S-05b and needs consented
+  participants.
+- No `androidTest` source set, so none of the above is asserted by an automated test.
+- `values-vi/` deliberately absent: Vietnamese is the default resource set in Phase A.

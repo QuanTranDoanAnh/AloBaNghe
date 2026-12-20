@@ -81,6 +81,6 @@ list of gates that cannot be assessed from the artefacts provided.
 
 Zero `semantics` / `contentDescription` / `heading` / `stateDescription` / `liveRegion`
 anywhere; "A−" uses U+2212 inside the label with no separate accessible label; speaker
-identity conveyed by colour, alignment and size with `PresentationPolicy.label()` as the
+identity conveyed by colour, alignment and size with `PresentationPolicy.labelKey()` as the
 only non-visual cue; unverified literal hex colours; no dark or high-contrast theme; no
 `values-vi` and all Vietnamese copy hard-coded in Kotlin.
