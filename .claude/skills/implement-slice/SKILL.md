@@ -17,7 +17,7 @@ planned.
 
 1. **An approved plan exists** for this slice (run `plan-slice` first if not).
 2. **Every `depends_on` slice is `accepted`** in `docs/slices.json`.
-3. **No referenced P0 question is `open`.** Currently open: `Q-03`, `Q-04`, `Q-05`, `Q-08`.
+3. **No referenced P0 question is `open`.** Currently open: `Q-04`, `Q-05`.
 4. **`python3 tools/validate_repo.py` exits 0** and `python3 -m unittest discover -s tests -v`
    passes, so any later failure is attributable to this slice.
 

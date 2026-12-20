@@ -62,7 +62,7 @@
     "accessibility user testing",
     "product acceptance"
   ],
-  "next_action": "Governance is now consistent: S-00 accepted, Q-08 resolved, DEC-12 and DEC-13 confirmed, DEC-11 and DEC-09 superseded, USB debugging disabled. Progress requires OWNER ANSWERS, not agent work: Q-03 (fallback/UNKNOWN policy), Q-04 (KPI and acceptance thresholds) and Q-05 (offline and data-retention policy) are open P0 and gate S-02, S-03 and S-05. A referenced open P0 halts a slice, so none of those can be planned yet. G0/PoC-00 is satisfied; G1/PoC-01, G2/PoC-02 and G4/PoC-04 may run independently once consent and the relevant questions are resolved. Do NOT proceed to PoC-01 without instruction.",
+  "next_action": "Q-03 resolved by DEC-14. Open P0 is now Q-04 (KPI/WER/CER/latency, speaker false-shrink denominator, acceptance thresholds, device/user counts) and Q-05 (offline requirement and data-retention policy). S-05 is gated on Q-04 ALONE, so answering Q-04 makes S-05 plannable. Q-04's thresholds should be set against the measured hardware envelope from EV-16: ~1.1 GiB free on a 4 GB device, UNISOC UMS9230H with no usable accelerator, so CPU-only arm64-v8a inference. Do NOT proceed to PoC-01 without instruction.",
   "owner_acceptance": {
     "slice": "S-00",
     "accepted": true,
@@ -117,7 +117,6 @@
     "usb_debugging": "disabled by owner on the Y04, 2026-12-20, after the probe completed"
   },
   "open_p0": [
-    "Q-03",
     "Q-04",
     "Q-05"
   ],
@@ -181,7 +180,8 @@
       "DEC-07",
       "DEC-08",
       "DEC-12",
-      "DEC-13"
+      "DEC-13",
+      "DEC-14"
     ],
     "proposed": [
       "DEC-05",
@@ -193,5 +193,31 @@
       "DEC-09": "by DEC-13",
       "DEC-11": "by DEC-12"
     }
+  },
+  "q_03": {
+    "status": "resolved",
+    "date": "2026-12-20",
+    "decision": "DEC-14",
+    "policy": [
+      "UNKNOWN always renders large",
+      "voice samples voluntary (opt-in)",
+      "owner speech never auto-hidden",
+      "unclassified trade-off accepted"
+    ],
+    "code_impact": "None. Already implemented as PresentationPolicy.isSecondary == (role==OWNER && isFinal && reliableOwnerEvidence); verified by PresentationPolicyTest 3/3 PASS.",
+    "not_decided": [
+      "Whether a USER-SELECTABLE hide-owner toggle may exist. AC-007 presupposes one may ('ke ca tuy chon an owner'); DEC-14 forbids only AUTOMATIC hiding. S-05/S-06 design question - do not infer from DEC-14.",
+      "Classifier thresholds and what counts as 'calibrated, sufficient-confidence evidence' - that is Q-04."
+    ],
+    "requirement_statuses_unchanged": "REQ-007/009/018 remain 'proposed' and are pinned by the docs/archive/v1.0 immutability guard. DEC-14 confirms their policy content, not their ledger status. Promoting them is a separate owner act that would require a third validator guard change."
+  },
+  "slice_gating": {
+    "S-05": "gated on Q-04 ALONE - the closest slice to plannable",
+    "S-02": "Q-04 + Q-05",
+    "S-03": "Q-04 + Q-05",
+    "S-06": "Q-04 + S-02/S-03/S-05",
+    "S-07": "Q-05 + S-06",
+    "S-09": "Q-04 + Q-05 + S-07",
+    "S-04/S-08/S-10": "upstream slices only"
   }
 }

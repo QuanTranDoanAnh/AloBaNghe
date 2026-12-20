@@ -107,5 +107,19 @@
       "REQ-016",
       "REQ-017"
     ]
+  },
+  {
+    "id": "DEC-14",
+    "status": "confirmed",
+    "actor": "Product Owner",
+    "locator": "Owner statement 2026-12-20; resolves Q-03; see docs/requirements.json REQ-004/005/007/009/018",
+    "statement": "Fail-safe speaker-presentation policy confirmed as product policy. (1) UNKNOWN ALWAYS RENDERS LARGE - an unclassified, overlapping, low-confidence or no-profile segment takes primary presentation and is never hidden, greyed or shrunk. (2) VOICE SAMPLES ARE VOLUNTARY - speaker enrollment is strictly opt-in, core captioning must remain fully usable without any voice profile, and no flow may compel a sample; absent a profile the role is UNKNOWN and therefore large. (3) OWNER SPEECH IS NEVER AUTO-HIDDEN - the system never hides the owner's speech on its own; OWNER may render SMALLER only when the segment is final AND carries calibrated, sufficient-confidence evidence, and never below the minimum readable size. (4) The unclassified trade-off is ACCEPTED: when classification is uncertain the system errs toward large primary text rather than toward a guess. This decision CONFIRMS the policy content of REQ-004, REQ-005, REQ-007, REQ-009 and REQ-018 and matches the already-implemented PresentationPolicy.isSecondary == (role==OWNER && isFinal && reliableOwnerEvidence); no code change is required and none was made. It does NOT change any requirement's status or any acceptance oracle. EXPLICITLY NOT DECIDED: whether a user-selectable hide-owner toggle may exist. AC-007 presupposes one may and this decision forbids only AUTOMATIC hiding; the toggle is an S-05/S-06 design question. Also not decided: classifier thresholds and what counts as 'calibrated, sufficient-confidence evidence', which are Q-04.",
+    "affected_requirements": [
+      "REQ-004",
+      "REQ-005",
+      "REQ-007",
+      "REQ-009",
+      "REQ-018"
+    ]
   }
 ]

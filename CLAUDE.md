@@ -40,8 +40,9 @@ Verify the environment, build the existing fixture, probe the Vivo Y04, demonstr
 non-recording UI. **No speech recognition, no speaker verification, no audio capture, no
 permissions.** Prerequisite `S-01` is `accepted`. `S-00` is `blocked`.
 
-Open P0 questions **Q-03, Q-04, Q-05, Q-08** gate S-02/S-03/S-05 and every threshold
-claim. Ask the owner; never assume an answer.
+Open P0 questions **Q-04** (KPI / acceptance thresholds) and **Q-05** (offline and data-retention
+policy) gate S-02/S-03/S-05 and every threshold claim. `Q-03` is resolved by `DEC-14`
+(fail-safe presentation policy) and `Q-08` by `EV-16`. Ask the owner; never assume an answer.
 
 ## Commands (always from the repository root)
 

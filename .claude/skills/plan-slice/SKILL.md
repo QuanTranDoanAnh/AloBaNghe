@@ -38,7 +38,7 @@ Turn a slice ID into an owner-reviewable plan whose acceptance criteria come fro
 6. **Check questions — this is a gate.** For every `question_ids` entry, print `id`,
    `status`, `priority`. **If any referenced P0 question is `open`, HALT**: report which
    question blocks the slice, quote it, and ask the owner. Do not continue to step 7.
-   Currently open P0: `Q-03`, `Q-04`, `Q-05`, `Q-08`.
+   Currently open P0: `Q-04`, `Q-05`. (`Q-03` resolved by `DEC-14`; `Q-08` by `EV-16`.)
 
    **The gate is the slice's own `question_ids`, not the global open list.** `Q-08` is the
    *output* of PoC-00, not a prerequisite for running it — the ledger says so explicitly:

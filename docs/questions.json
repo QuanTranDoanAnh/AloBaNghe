@@ -30,7 +30,7 @@
   },
   {
     "id": "Q-03",
-    "status": "open",
+    "status": "resolved",
     "priority": "P0",
     "owner": "Product Owner + Engineering Lead",
     "question": "Chốt fallback UNKNOWN luôn chữ lớn; mẫu giọng tự nguyện và không tự động ẩn lời chủ máy? Chấp nhận trade-off chưa phân loại?",
@@ -40,7 +40,8 @@
       "REQ-007",
       "REQ-009",
       "REQ-018"
-    ]
+    ],
+    "resolution": "Resolved by explicit Product Owner decision 2026-12-20, recorded as DEC-14. Three clauses answered: (1) UNKNOWN always renders LARGE; (2) voice samples / enrollment are VOLUNTARY (opt-in); (3) owner speech is NEVER AUTO-HIDDEN. The fourth clause of the question - acceptance of the unclassified trade-off - is answered affirmatively by (1): unclassified speech taking primary presentation is accepted as the fail-safe cost. NOT SETTLED BY THIS ANSWER: whether a USER-SELECTABLE hide-owner toggle may exist at all. AC-007 presupposes one may ('text chu lon van hien ke ca tuy chon an owner'), and the owner's wording forbids only AUTOMATIC hiding. That toggle's existence is an S-05/S-06 design question and must not be inferred from DEC-14."
   },
   {
     "id": "Q-04",
