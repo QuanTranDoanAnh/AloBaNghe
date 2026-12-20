@@ -1,7 +1,7 @@
 [
   {
     "id": "S-00",
-    "status": "blocked",
+    "status": "accepted",
     "phase": "A",
     "outcome": "PoC-00 host setup, physical Y04 probe and verified fixture launch. Q-08 evidence output.",
     "requirement_ids": [
@@ -32,7 +32,7 @@
       "device_probe"
     ],
     "acceptance_method": "Inspect SDK build/unit/lint logs, actual authorized device probe, manual launch/screenshot. Q-08 resolved only when actual evidence reviewed.",
-    "readiness_note": "BLOCKED in preparation environment: no Android SDK/Gradle/adb or connected phone; shell tools and fixtures only. Do not claim ready or run capture."
+    "readiness_note": "ACCEPTED by explicit owner decision 2026-12-20. All four checks PASS: host_tests 11/11; spec_structure PASS; android_build BUILD SUCCESSFUL on Technology Baseline v1.2 (Gradle 8.14.9 / AGP 8.13.2 / Kotlin 2.3.21 / JDK 17) with PresentationPolicyTest 3/3 and lint 0 errors; device_probe completed on the authorized physical Vivo Y04 (EV-16). Fixture installed (apk b9b450c0...0ba03f5b, arm64-v8a, zero runtime permissions, zero services) and launched by the owner, who reported 'looks ok'; ADB corroborates notLaunched=false and zero crash-buffer entries. OWNER-WAIVED: acceptance_method names a screenshot and none was captured; the owner accepted without one. SCOPE OF THIS ACCEPTANCE: environment, toolchain, build and device probe only. It is NOT a UX-G01..G08 result -- UX-G02's fail-safe OTHER/UNKNOWN-always-large invariant was never formally evaluated on-device, and the fixture's S-05 accessibility debt (no semantics, no contentDescription, colour-only speaker cues, unverified contrast literals, no dark/high-contrast theme, no values-vi) is untouched and unmeasured. It is NOT ASR, speaker-verification, latency, thermal or call-compatibility evidence. No audio was ever captured and no permission exists."
   },
   {
     "id": "S-01",

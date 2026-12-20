@@ -93,7 +93,7 @@
   },
   {
     "id": "Q-08",
-    "status": "open",
+    "status": "resolved",
     "priority": "P0",
     "owner": "Engineering Lead + Device Owner",
     "question": "ADB verify actual Vivo Y04 OS/API/build, ABI list, physical RAM/available storage/dp and service capability; resolve factory spec vs reported OS15. Evidence is output of PoC-00, not a prerequisite to run the probe.",
@@ -104,6 +104,7 @@
       "REQ-013",
       "REQ-016",
       "REQ-017"
-    ]
+    ],
+    "resolution": "Resolved by explicit Device Owner decision on 2026-12-20 after reviewing EV-16 / SRC-03 (docs/device-probe-poc-00.md). Authorized read-only ADB probe of the physical Vivo Y04 established: device identity confirmed as Y04 (ro.vivo.product.release.name=Y04, model V2430); Android release 15; API level 35 (VERIFIED, not assumed, against the Android 14 storefront listing and the PoC v1.1 'do NOT assume 35' caution); build PD2442DF_EX_A_15.1.26.0.W20; ABI list arm64-v8a,armeabi-v7a,armeabi; RAM 3.66 GiB (4 GB variant) with 1.11 GiB free; /data 68 GB free; 720x1600 at 300 dpi with an active 360 dpi override giving 320 dp effective width; font_scale 1.3; locale vi-VN. Factory-spec vs reported-OS15 question settled: owner read 'Funtouch OS 15' in Settings (corroborating DEC-09) while the property reports vos 6.0 (vivo internal skin versioning); different numbering series, neither inferable from the other. NOT MEASURED AND EXPLICITLY OWNER-ACCEPTED AS OUT OF SCOPE FOR THIS RESOLUTION: the 'service capability' clause of this question -- ASR-A0 isOnDeviceRecognitionAvailable / createOnDeviceSpeechRecognizer / checkRecognitionSupport for vi-VN was never queried, being PoC-01 scope which the owner instructed not to enter. Any future ASR capability claim must cite new evidence, not this resolution."
   }
 ]

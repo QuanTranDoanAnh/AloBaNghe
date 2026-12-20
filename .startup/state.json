@@ -62,8 +62,23 @@
     "accessibility user testing",
     "product acceptance"
   ],
-  "next_action": "S-00 evidence is complete except for (a) a screenshot, which acceptance_method names and which was not captured, (b) ASR-A0 service capability, deliberately deferred to PoC-01, and (c) explicit owner acceptance of S-00 and resolution of Q-08, both of which are owner actions the agent never performs. Remind owner to disable USB debugging. Do NOT proceed to PoC-01.",
-  "owner_acceptance": "not_inferred",
+  "next_action": "S-00 is accepted and Q-08 resolved. Next slice per the gate ladder is NOT automatic: S-02/S-03/S-05 are gated on open P0 questions Q-03 (fallback/UNKNOWN policy), Q-04 (KPI and acceptance thresholds) and Q-05 (offline and data-retention policy), all of which need owner answers before planning. G0/PoC-00 is satisfied; G1/PoC-01, G2/PoC-02 and G4/PoC-04 may then run independently once consent and the relevant questions are resolved. Remind owner to disable USB debugging. Do NOT proceed to PoC-01 without instruction.",
+  "owner_acceptance": {
+    "slice": "S-00",
+    "accepted": true,
+    "date": "2026-12-20",
+    "by": "owner (explicit instruction)",
+    "scope": "Environment, toolchain (Baseline v1.2), build, unit tests, lint, and authorized device probe only.",
+    "waived": [
+      "acceptance_method screenshot - not captured, owner accepted without it"
+    ],
+    "explicitly_not_accepted": [
+      "UX-G01..G08 accessibility gates - never evaluated",
+      "UX-G02 fail-safe OTHER/UNKNOWN invariant - never formally evaluated on-device",
+      "S-05 accessibility debt - untouched and unmeasured",
+      "ASR, speaker verification, latency, thermal, call compatibility - never exercised"
+    ]
+  },
   "technology_baseline": {
     "version": "v1.2",
     "decision": "DEC-12",
@@ -101,8 +116,7 @@
   "open_p0": [
     "Q-03",
     "Q-04",
-    "Q-05",
-    "Q-08"
+    "Q-05"
   ],
   "fixture_install": {
     "status": "INSTALLED_AND_LAUNCHED",
@@ -118,21 +132,10 @@
     "note": "Install is not a launch, not a compatibility PASS, and not acceptance."
   },
   "q_08": {
-    "status": "open",
-    "answered_by_evidence": [
-      "Vivo Y04 identity",
-      "Android release/API/build",
-      "ABI list",
-      "physical RAM",
-      "available storage",
-      "dp and density",
-      "font scale",
-      "vendor OS label"
-    ],
-    "still_unanswered": [
-      "ASR-A0 service capability (isOnDeviceRecognitionAvailable / checkRecognitionSupport vi-VN) - PoC-01 scope, deliberately not queried"
-    ],
-    "resolution_rule": "Resolves only when the OWNER reviews EV-16 and says so. Never by an exit code, never by the agent."
+    "status": "resolved",
+    "date": "2026-12-20",
+    "by": "owner (explicit instruction) on EV-16",
+    "not_measured": "ASR-A0 service capability (isOnDeviceRecognitionAvailable / checkRecognitionSupport vi-VN) was never queried - PoC-01 scope. Any future ASR capability claim must cite new evidence, not this resolution."
   },
   "fixture_launch": {
     "date": "2026-12-20",
@@ -143,5 +146,14 @@
     "screenshot_captured": false,
     "establishes": "APK installs, launches and runs without crashing on a real Vivo Y04 (Android 15/API 35/arm64-v8a/4GB/320dp/font 1.3) on Technology Baseline v1.2.",
     "does_not_establish": "NOT owner acceptance of S-00. NOT a UX-G01..G08 result - no structured accessibility review; UX-G02 fail-safe invariant not formally evaluated; S-05 debt (no semantics, no contentDescription, colour-only speaker cues, unverified contrast, no dark/high-contrast theme, no values-vi) unmeasured. No screenshot exists although S-00.acceptance_method names one. NOT ASR, speaker, latency, thermal or call-compatibility evidence. Does NOT resolve Q-08."
+  },
+  "status": "accepted",
+  "validator_change": {
+    "file": "tools/validate_repo.py",
+    "line": 47,
+    "change": "Q-08 guard flipped from =='open' to =='resolved'",
+    "rationale": "Guard's documented precondition met (real evidence reviewed by owner). Retired in direction, not removed: now blocks a silent reopen. Verified both directions.",
+    "authorized_by": "owner, 2026-12-20",
+    "logged_as": "CHG-07"
   }
 }

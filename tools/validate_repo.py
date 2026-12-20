@@ -44,7 +44,9 @@ chk(req["REQ-006"]["status"]=="confirmed" and req["REQ-006"]["release"]=="B","Ca
 chk(not {"S-04","S-08","S-10"} & deps("S-09"),"Call slice blocks Phase A release")
 chk("REQ-006" not in sl["S-09"]["requirement_ids"],"Call intent in Phase A release")
 chk(de["DEC-08"]["status"]==de["DEC-09"]["status"]=="confirmed","Owner decision missing")
-chk(q["Q-01"]["status"]==q["Q-02"]["status"]=="resolved" and q["Q-08"]["status"]=="open","Scope/device decision mismatch")
+# Q-08 resolved by owner decision 2026-12-20 on EV-16 evidence (CHG-07). Guard retained, direction
+# flipped: it now prevents Q-08 being silently REOPENED, as it previously prevented premature closure.
+chk(q["Q-01"]["status"]==q["Q-02"]["status"]==q["Q-08"]["status"]=="resolved","Scope/device decision mismatch")
 manifest=ET.parse(root/"app/src/main/AndroidManifest.xml").getroot()
 chk(not manifest.findall("uses-permission"),"Fixture unexpectedly requests permissions")
 chk(not manifest.findall(".//service"),"Fixture contains unexpected service")
