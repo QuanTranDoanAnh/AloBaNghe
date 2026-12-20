@@ -64,7 +64,7 @@
   },
   {
     "id": "DEC-09",
-    "status": "confirmed",
+    "status": "superseded",
     "actor": "Product owner",
     "locator": "SRC-01 S04",
     "statement": "Vivo Y04 Funtouch OS 15 reported reference device; actual model variant, OS/API/build/ABI/RAM not yet verified."
@@ -91,5 +91,21 @@
     "statement": "Retire Gradle 8.11.1 baseline (End of life; affected by GHSA-586q-8676-p43g Critical CVSS 9.3 Kotlin DSL plugin accessor code injection and GHSA-882j-w269-vr32 High, both patched only in 8.14.9). Adopt Technology Baseline v1.2: Gradle 8.14.9, AGP 8.13.2 (minimum patch bundling R8 8.13.19 required by Kotlin 2.3), Kotlin + Compose compiler plugin 2.3.21, JDK 17, compileSdk/targetSdk 35, minSdk 29, Build-Tools 35.0.0. Compose BOM 2025.03.01 and Activity 1.10.1 retained. Gradle 9 / AGP 9 excluded pending separate compatibility assessment. Toolchain pin only: no functional requirement, acceptance oracle or architecture change.",
     "supersedes": "DEC-11",
     "affected_requirements": []
+  },
+  {
+    "id": "DEC-13",
+    "status": "confirmed",
+    "actor": "Product Owner + Engineering",
+    "locator": "EV-16; SRC-03 docs/device-probe-poc-00.md; Settings -> About phone owner-read 2026-12-20",
+    "statement": "Vivo Y04 remains the confirmed Phase A reference device - this restates and KEEPS IN FORCE the owner device decision originally recorded as DEC-09 (SRC-01 S04); the supersession replaces DEC-09's stale verification clause, not the choice of device. Device facts are now VERIFIED by authorized read-only ADB probe on 2026-12-20, superseding DEC-09's 'actual model variant, OS/API/build/ABI/RAM not yet verified': identity confirmed as Y04 (ro.vivo.product.release.name=Y04; model V2430 / V2430T / PD2442F_EX); Android release 15; API level 35 - verified, not assumed, against both the Android 14 storefront listing and the PoC v1.1 'do NOT assume 35' caution; build PD2442DF_EX_A_15.1.26.0.W20, security patch 2026-07-01; ABI list arm64-v8a,armeabi-v7a,armeabi with arm64-v8a primary and selected on install; SoC Spreadtrum/UNISOC UMS9230H; RAM 3.66 GiB i.e. the 4 GB variant, the lower of the two and therefore the design target; /data 68 GB free; display 720x1600 at physical density 300 dpi with an active 360 dpi override giving 320 dp effective width; system font scale 1.3; locale vi-VN. Vendor OS label: Settings reads 'Funtouch OS 15' (owner-read), corroborating DEC-09's owner report, while ro.vivo.os.name=vos / ro.vivo.os.version=6.0 is vivo internal skin versioning - different numbering series, neither inferable from the other. Design envelope consequences recorded for PoC-01/02, not decided here: memory ceiling is ~1.1 GiB free on a 4 GB device; no Hexagon DSP and NNAPI coverage unestablished on UMS9230H, so assume CPU-only arm64-v8a inference; 320 dp at 130% font scale is the owner's everyday configuration and is simultaneously the narrowest width and a raised scale in the accessibility matrix. NOT established by this decision: ASR capability, speaker verification, latency, thermal behaviour, call compatibility, UX-G01..G08 accessibility gates, or product acceptance.",
+    "supersedes": "DEC-09",
+    "affected_requirements": [
+      "REQ-002",
+      "REQ-006",
+      "REQ-012",
+      "REQ-013",
+      "REQ-016",
+      "REQ-017"
+    ]
   }
 ]

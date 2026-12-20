@@ -111,7 +111,7 @@
     "soc": "Spreadtrum/UNISOC UMS9230H — assume CPU-only inference, NNAPI not established",
     "vendor_os_label": "RESOLVED: Settings -> About phone reads 'Funtouch OS 15' (owner-read 2026-12-20), corroborating DEC-09. Property reports vos 6.0 (vivo internal skin versioning). Different numbering series; neither inferable from the other. Android release independently 15.",
     "gate_G0_device_identity": "satisfied — this is the Y04, not a fallback device",
-    "dec_09_status": "DEC-09 remains 'confirmed' and its text is UNCHANGED. Its clause 'actual model variant, OS/API/build/ABI/RAM not yet verified' is now superseded in fact by EV-16, but amending a confirmed decision is an owner action, not an agent action. Owner may wish to record a follow-up decision (next free DEC-13)."
+    "decision_of_record": "DEC-13 (confirmed), supersedes DEC-09 (superseded). DEC-13 restates the Y04 as the Phase A reference device, so the owner's device choice remains in force; only the stale verification clause was replaced."
   },
   "open_p0": [
     "Q-03",
@@ -155,5 +155,20 @@
     "rationale": "Guard's documented precondition met (real evidence reviewed by owner). Retired in direction, not removed: now blocks a silent reopen. Verified both directions.",
     "authorized_by": "owner, 2026-12-20",
     "logged_as": "CHG-07"
-  }
+  },
+  "validator_change_2": {
+    "file": "tools/validate_repo.py",
+    "change": "Owner-decision guard moved from DEC-09 to DEC-13; new assertion pins DEC-09=='superseded' and DEC-13.supersedes=='DEC-09'; hardened with .get() so deletion reports cleanly instead of raising KeyError",
+    "rationale": "The guard protects the owner DEVICE decision, which DEC-13 now carries. Moved rather than removed so the reference device can never be left without a confirmed decision.",
+    "tested": [
+      "DEC-13 downgraded -> ERROR",
+      "DEC-09 reinstated -> ERROR",
+      "supersession repointed -> ERROR",
+      "DEC-09 deleted -> ERROR",
+      "unmodified -> PASS"
+    ],
+    "authorized_by": "owner, 2026-12-20",
+    "logged_as": "CHG-08"
+  },
+  "known_ledger_gap": "DEC-12 declares supersedes=DEC-11 but DEC-11 is still 'proposed', not 'superseded'. Ledger protocol says to set the old decision to superseded; that was deliberately NOT done because DEC-12 itself is still 'proposed' and flipping DEC-11 first would leave the toolchain with no decision in force. Resolve when the owner confirms DEC-12. Flagged, not silently fixed."
 }

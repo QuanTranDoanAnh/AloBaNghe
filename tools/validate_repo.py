@@ -43,7 +43,12 @@ def deps(k):
 chk(req["REQ-006"]["status"]=="confirmed" and req["REQ-006"]["release"]=="B","Call intent lost")
 chk(not {"S-04","S-08","S-10"} & deps("S-09"),"Call slice blocks Phase A release")
 chk("REQ-006" not in sl["S-09"]["requirement_ids"],"Call intent in Phase A release")
-chk(de["DEC-08"]["status"]==de["DEC-09"]["status"]=="confirmed","Owner decision missing")
+# DEC-09 superseded by DEC-13 on owner instruction 2026-12-20 (CHG-08). The guard protects the OWNER
+# DEVICE DECISION, which DEC-13 restates and keeps in force; it is moved, not dropped. DEC-09 is pinned
+# to "superseded" so it cannot be silently reinstated or deleted, and DEC-13 must stay confirmed so the
+# Phase A reference device is never left without a confirmed decision.
+chk(de["DEC-08"]["status"]==de["DEC-13"]["status"]=="confirmed","Owner decision missing")
+chk(de.get("DEC-09",{}).get("status")=="superseded" and de.get("DEC-13",{}).get("supersedes")=="DEC-09","Device supersession broken")
 # Q-08 resolved by owner decision 2026-12-20 on EV-16 evidence (CHG-07). Guard retained, direction
 # flipped: it now prevents Q-08 being silently REOPENED, as it previously prevented premature closure.
 chk(q["Q-01"]["status"]==q["Q-02"]["status"]==q["Q-08"]["status"]=="resolved","Scope/device decision mismatch")
