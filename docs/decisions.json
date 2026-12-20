@@ -121,5 +121,18 @@
       "REQ-009",
       "REQ-018"
     ]
+  },
+  {
+    "id": "DEC-15",
+    "status": "confirmed",
+    "actor": "Engineering (delegated design authority, owner 2026-12-20)",
+    "locator": ".claude/rules/engineering.md 'Design authority'; resolves the open design question flagged under DEC-14; AC-007",
+    "statement": "NO user-selectable 'hide owner speech' toggle will be built. Owner speech is de-emphasised by SIZE AND STYLING ONLY and is never removed from the transcript. Rationale, as assistive-UI design practice: (1) A hide toggle converts a classifier SIZING error into a CONTENT-DISAPPEARANCE error. If a segment is confidently but wrongly classified OWNER while hiding is on, the other person's speech vanishes entirely - the precise catastrophic failure the fail-safe invariant exists to prevent. AC-007 already protects UNKNOWN in that situation, but a confident misclassification is not UNKNOWN and would not be caught. (2) Progressive de-emphasis achieves the same goal - making other-speech primary - at none of that risk; the size differential is already enforced in code with a 20sp floor. (3) A removed self-caption costs conversational context; for users under cognitive or memory load the record of their own last question is an anchor, not noise. (4) Every setting is a real cost for the target audience of older adults with low digital familiarity (spec 03's simplicity principle, UX-G01 one-tap start). The toggle would add a setting whose best case is marginal and whose worst case is content loss. THIS CHANGES NO ACCEPTANCE ORACLE: AC-007's clause 'text chu lon van hien ke ca tuy chon an owner' is left intact and becomes vacuously satisfied because the toggle never exists. If a future OWNER decision reinstates the toggle, AC-007 governs it unchanged. Scope: presentation only. Classifier thresholds and the definition of 'calibrated, sufficient-confidence evidence' remain Q-04.",
+    "affected_requirements": [
+      "REQ-004",
+      "REQ-005",
+      "REQ-007",
+      "REQ-018"
+    ]
   }
 ]

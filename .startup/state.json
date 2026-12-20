@@ -62,7 +62,7 @@
     "accessibility user testing",
     "product acceptance"
   ],
-  "next_action": "Q-03 resolved by DEC-14. Open P0 is now Q-04 (KPI/WER/CER/latency, speaker false-shrink denominator, acceptance thresholds, device/user counts) and Q-05 (offline requirement and data-retention policy). S-05 is gated on Q-04 ALONE, so answering Q-04 makes S-05 plannable. Q-04's thresholds should be set against the measured hardware envelope from EV-16: ~1.1 GiB free on a 4 GB device, UNISOC UMS9230H with no usable accelerator, so CPU-only arm64-v8a inference. Do NOT proceed to PoC-01 without instruction.",
+  "next_action": "Design detail is now decided by the agent, not asked. Remaining owner-policy items are Q-04 (KPI/WER/CER/latency, false-shrink denominator, acceptance thresholds, device/user counts) and Q-05 (offline requirement and data-retention policy). Per the delegation these will be brought as PROPOSED defaults with rationale rather than as questions. S-05 is gated on Q-04 alone. Do NOT proceed to PoC-01 without instruction.",
   "owner_acceptance": {
     "slice": "S-00",
     "accepted": true,
@@ -181,7 +181,8 @@
       "DEC-08",
       "DEC-12",
       "DEC-13",
-      "DEC-14"
+      "DEC-14",
+      "DEC-15"
     ],
     "proposed": [
       "DEC-05",
@@ -206,8 +207,8 @@
     ],
     "code_impact": "None. Already implemented as PresentationPolicy.isSecondary == (role==OWNER && isFinal && reliableOwnerEvidence); verified by PresentationPolicyTest 3/3 PASS.",
     "not_decided": [
-      "Whether a USER-SELECTABLE hide-owner toggle may exist. AC-007 presupposes one may ('ke ca tuy chon an owner'); DEC-14 forbids only AUTOMATIC hiding. S-05/S-06 design question - do not infer from DEC-14.",
-      "Classifier thresholds and what counts as 'calibrated, sufficient-confidence evidence' - that is Q-04."
+      "RESOLVED by DEC-15: no user-selectable hide-owner toggle will be built.",
+      "Classifier thresholds and 'calibrated, sufficient-confidence evidence' remain Q-04."
     ],
     "requirement_statuses_unchanged": "REQ-007/009/018 remain 'proposed' and are pinned by the docs/archive/v1.0 immutability guard. DEC-14 confirms their policy content, not their ledger status. Promoting them is a separate owner act that would require a third validator guard change."
   },
@@ -219,5 +220,18 @@
     "S-07": "Q-05 + S-06",
     "S-09": "Q-04 + Q-05 + S-07",
     "S-04/S-08/S-10": "upstream slices only"
+  },
+  "design_authority": {
+    "delegated": "2026-12-20 by owner",
+    "scope": "UI/UX and design-detail decisions: layout, spacing, hierarchy, component choice, typography within spec token ranges, interaction patterns, focus order, empty/error states, Vietnamese microcopy phrasing, Compose semantics implementation, theme and token-to-colour mapping, dark and high-contrast variants.",
+    "method": "Decide, record in docs/decisions.json with rationale and a change_log row, then report. Do not open a Q-xx or a dialog.",
+    "reserved_to_owner": [
+      "marking any slice accepted",
+      "changing a requirement, AC-xxx oracle or threshold",
+      "the privacy/safety hard stops (offline-first, no background recording in Phase A, no AccessibilityService call capture, permission minimalism)",
+      "product scope, phasing and release gates"
+    ],
+    "policy_questions": "For product policy with legal, privacy or measurement consequence (Q-04 thresholds, Q-05 retention): do not block. Propose a complete reasoned default, record it as proposed, flag it.",
+    "not_a_design_variable": "The fail-safe invariant (OTHER/UNKNOWN always large) is REQ-004/005/007/018 and DEC-14. No design judgment may trade it away."
   }
 }

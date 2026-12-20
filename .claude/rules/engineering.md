@@ -22,7 +22,9 @@ Work one bounded slice at a time. For every slice, in order:
 4. **Define acceptance criteria** — restate the `AC-xxx` oracles verbatim. Never
    paraphrase them into something easier to satisfy.
 5. **Prepare an implementation plan** — scope, files, risks, the checks that will run.
-6. **Obtain approval** — present the plan and wait. Do not start on an assumed yes.
+6. **Obtain approval** — present the plan and wait, *for the matters the owner still holds*
+   (see **Design authority** below). Do not start on an assumed yes. **Design detail is
+   delegated: decide it, record it, report it — do not ask.**
 7. **Implement the approved scope** — nothing beyond the approved `requirement_ids`. A
    newly discovered need becomes a question (`Q-09`+), not a quiet addition.
 8. **Execute automated verification** — the slice's `checks` keys, real commands, real
@@ -30,6 +32,39 @@ Work one bounded slice at a time. For every slice, in order:
 9. **Review and document evidence** — classify honestly; store raw output privately;
    share only redacted aggregates.
 10. **Request acceptance** — the owner accepts. You never do.
+
+## Design authority — delegated 2026-12-20
+
+The owner has delegated **UI/UX and design-detail decisions** to the agent, to be made with
+senior application-design judgment for assistive apps. They are the product owner, not a UI
+reviewer; adjudicating typography, spacing and interaction choices one at a time costs them
+more than it protects them, and the specs already pin the values that matter
+(`docs/AloBaNghe_03_*` §3: tokens, contrast, touch targets).
+
+**Decide these yourself** — record the decision and its rationale in `docs/decisions.json`
+with a `change_log.md` row, then report it. Do **not** open a `Q-xx` or a dialog for them:
+
+- Layout composition, spacing, grouping, visual hierarchy, component selection
+- Typography choices *within* the spec's token ranges; `lineHeight`; weight and emphasis
+- Interaction patterns, affordances, focus order, navigation structure, empty and error states
+- Microcopy phrasing in Vietnamese (meaning and tone stay faithful to the spec)
+- Compose `semantics`, `contentDescription`, `stateDescription`, `liveRegion` implementation
+- Theme construction, token-to-colour mapping, dark and high-contrast variants
+
+**Still the owner's, because `AGENTS.md` places them there and the delegation did not name them:**
+
+- Marking any slice `accepted`
+- Changing a requirement, an `AC-xxx` acceptance oracle, or any threshold
+- The privacy and safety hard stops in `.claude/rules/privacy-security.md` — offline-first, no
+  background recording in Phase A, no `AccessibilityService` call capture, permission minimalism
+- Anything that alters product scope, phasing, or the release gates
+
+**For product policy with legal, privacy or measurement consequence** (e.g. `Q-04` thresholds,
+`Q-05` retention), do not block: propose a complete, reasoned default, record it as `proposed`,
+and flag it for the owner — a decision they can correct beats a question that stalls the work.
+
+**The fail-safe invariant is not a design variable.** `OTHER`/`UNKNOWN` always render large is
+`REQ-004/005/007/018` and `DEC-14`; no design judgment may trade it away.
 
 ## Status words are not interchangeable
 
@@ -61,9 +96,9 @@ Canonical: `docs/requirements.json`, `docs/decisions.json`, `docs/questions.json
   with owner/source and decision.
 - Supersession is explicit: set `supersedes` and `affected_requirements` on the new
   decision, set the old one to `superseded`.
-- New architectural decision → `DEC-14` in `docs/decisions.json`. `ADR-xx` is prose in
+- New architectural decision → `DEC-16` in `docs/decisions.json`. `ADR-xx` is prose in
   spec 04 only and creates nothing.
-- Next free IDs: `REQ-021`, `AC-021`, `DEC-14`, `Q-09`, `EV-17`, `S-11`, `CHG-09`,
+- Next free IDs: `REQ-021`, `AC-021`, `DEC-16`, `Q-09`, `EV-17`, `S-11`, `CHG-12`,
   `SRC-04`, `REF-25`.
 
 ## Invariants asserted by `tools/validate_repo.py`
