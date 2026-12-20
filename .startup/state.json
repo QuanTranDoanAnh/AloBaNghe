@@ -62,7 +62,7 @@
     "accessibility user testing",
     "product acceptance"
   ],
-  "next_action": "Design detail is now decided by the agent, not asked. Remaining owner-policy items are Q-04 (KPI/WER/CER/latency, false-shrink denominator, acceptance thresholds, device/user counts) and Q-05 (offline requirement and data-retention policy). Per the delegation these will be brought as PROPOSED defaults with rationale rather than as questions. S-05 is gated on Q-04 alone. Do NOT proceed to PoC-01 without instruction.",
+  "next_action": "Q-04 and Q-05 are answered as complete proposals (DEC-16, DEC-17) rather than returned as questions. Both await ONE owner confirmation each; the questions stay open until then because measurement, legal and privacy consequence is reserved to the owner under the design-authority delegation. Confirming DEC-16 resolves Q-04 and makes S-05 plannable. Worth the owner's eye specifically: the final-latency relaxation to 2.5s, the PSS tightening to 350MB, and the 3-device release matrix flagged as owner scope. Do NOT proceed to PoC-01 without instruction.",
   "owner_acceptance": {
     "slice": "S-00",
     "accepted": true,
@@ -233,5 +233,27 @@
     ],
     "policy_questions": "For product policy with legal, privacy or measurement consequence (Q-04 thresholds, Q-05 retention): do not block. Propose a complete reasoned default, record it as proposed, flag it.",
     "not_a_design_variable": "The fail-safe invariant (OTHER/UNKNOWN always large) is REQ-004/005/007/018 and DEC-14. No design judgment may trade it away."
+  },
+  "pending_owner_confirmation": {
+    "DEC-16": {
+      "question": "Q-04",
+      "doc": "docs/proposals/Q-04-acceptance-thresholds.md",
+      "deviations_needing_a_look": [
+        "final latency p95 relaxed 1.5s -> 2.5s (CPU-only UNISOC UMS9230H)",
+        "first meaningful partial relaxed 1.0s -> 1.5s, N/A for endpointed engines",
+        "peak app PSS tightened 500MB -> 350MB p95 / 450MB absolute (~1.1 GiB free measured)"
+      ],
+      "owner_scope_flagged": "3-device release matrix (Y04 + mid-range + minSdk-29-era) expands scope; if declined, Phase A claims scope to the Y04 alone",
+      "unblocks": "confirming DEC-16 resolves Q-04 and makes S-05 plannable (S-05 is gated on Q-04 alone)"
+    },
+    "DEC-17": {
+      "question": "Q-05",
+      "doc": "docs/proposals/Q-05-offline-and-data-policy.md",
+      "new_numbers_only": [
+        "diagnostic logs: 7-day rotation, <=5MB cap",
+        "research/benchmark data: destroyed within 90 days of the gate decision, or immediately on consent withdrawal"
+      ],
+      "everything_else": "restates REQ-010 / REQ-012 / REQ-018 and existing privacy rules"
+    }
   }
 }

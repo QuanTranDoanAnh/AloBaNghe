@@ -54,7 +54,8 @@
       "REQ-007",
       "REQ-016",
       "REQ-017"
-    ]
+    ],
+    "pending_proposal": "DEC-16 (proposed) answers this question in full; see docs/proposals/Q-04-acceptance-thresholds.md. Status stays OPEN until the owner confirms or corrects. The agent does not resolve a question with measurement, legal or privacy consequence under the design-authority delegation."
   },
   {
     "id": "Q-05",
@@ -66,7 +67,8 @@
       "REQ-010",
       "REQ-012",
       "REQ-018"
-    ]
+    ],
+    "pending_proposal": "DEC-17 (proposed) answers this question in full; see docs/proposals/Q-05-offline-and-data-policy.md. Status stays OPEN until the owner confirms or corrects. The agent does not resolve a question with measurement, legal or privacy consequence under the design-authority delegation."
   },
   {
     "id": "Q-06",
