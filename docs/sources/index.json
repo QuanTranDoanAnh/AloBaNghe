@@ -10,5 +10,11 @@
     "path": "docs/sources/technical-references.md",
     "title": "Official technical references and model candidates",
     "date": "2026-12-18"
+  },
+  {
+    "id": "SRC-03",
+    "path": "docs/device-probe-poc-00.md",
+    "title": "S-00 device probe — sanitized Vivo Y04 evidence summary",
+    "date": "2026-12-20"
   }
 ]

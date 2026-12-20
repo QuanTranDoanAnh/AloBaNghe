@@ -21,14 +21,7 @@
   "deferred_questions": [
     "Q-06"
   ],
-  "blockers": [
-    {
-      "id": "BLK-02",
-      "check": "device_probe",
-      "statement": "No authorized physical device connected. `adb devices` lists none.",
-      "clears_with": "Owner connects the Vivo Y04 with USB debugging enabled and accepts the RSA prompt manually. A fallback device does not count as Y04 (gate G0)."
-    }
-  ],
+  "blockers": [],
   "verified_checks": {
     "host_tests": {
       "result": "PASS",
@@ -50,9 +43,15 @@
       "note": "Build on host against SDK 35. NOT device install, NOT device compatibility, NOT product acceptance."
     },
     "device_probe": {
-      "result": "BLOCKED",
-      "detail": "adb devices lists no authorized device.",
-      "blocker": "BLK-02"
+      "result": "PASS",
+      "detail": "Read-only ADB probe of the authorized physical Vivo Y04 on 2026-12-20 completed; evidence/private/device_profile.json written. Confirmed Y04 (V2430), Android 15 / API 35, arm64-v8a primary, 3.66 GiB RAM (4 GB variant), 68 GB free, 720x1600 @ 300dpi with 360dpi override = 320 dp effective, font_scale 1.3, locale vi-VN.",
+      "evidence_class": "ADB_DEVICE_PROBE_ONLY",
+      "repo_commit_at_run": "c7a233b",
+      "evidence_ids": [
+        "EV-16"
+      ],
+      "sanitized_report": "docs/device-probe-poc-00.md",
+      "note": "The probe RAN. This is not ASR proof, not app-compatibility proof, not latency or thermal evidence, and not user acceptance. Nothing was installed on the device; the fixture has NOT been launched. ASR-A0 service capability was not queried (PoC-01 scope)."
     }
   },
   "not_executed": [
@@ -63,7 +62,7 @@
     "accessibility user testing",
     "product acceptance"
   ],
-  "next_action": "BLK-01 cleared by Technology Baseline v1.2. Remaining blocker is BLK-02: request owner authorization and connect the physical Vivo Y04 for the read-only device probe, then install and manually launch the non-recording fixture. Q-08 resolves only after the owner reviews real device evidence. DEC-12 stays 'proposed' until the owner accepts it.",
+  "next_action": "S-00 evidence is complete except for (a) a screenshot, which acceptance_method names and which was not captured, (b) ASR-A0 service capability, deliberately deferred to PoC-01, and (c) explicit owner acceptance of S-00 and resolution of Q-08, both of which are owner actions the agent never performs. Remind owner to disable USB debugging. Do NOT proceed to PoC-01.",
   "owner_acceptance": "not_inferred",
   "technology_baseline": {
     "version": "v1.2",
@@ -84,5 +83,65 @@
       "composeBom": "2025.03.01"
     },
     "supersedes": "Gradle 8.11.1 baseline in AloBaNghe_05 v1.1 section 3 (end of life; GHSA-586q-8676-p43g Critical, GHSA-882j-w269-vr32 High)"
+  },
+  "device": {
+    "identity_confirmed": "Vivo Y04 (ro.vivo.product.release.name=Y04, model V2430)",
+    "android_release": "15",
+    "api_level": 35,
+    "abi_primary": "arm64-v8a",
+    "ram_variant": "4GB (MemTotal 3.66 GiB)",
+    "effective_width_dp": 320,
+    "system_font_scale": 1.3,
+    "locale": "vi-VN",
+    "soc": "Spreadtrum/UNISOC UMS9230H — assume CPU-only inference, NNAPI not established",
+    "vendor_os_label": "RESOLVED: Settings -> About phone reads 'Funtouch OS 15' (owner-read 2026-12-20), corroborating DEC-09. Property reports vos 6.0 (vivo internal skin versioning). Different numbering series; neither inferable from the other. Android release independently 15.",
+    "gate_G0_device_identity": "satisfied — this is the Y04, not a fallback device",
+    "dec_09_status": "DEC-09 remains 'confirmed' and its text is UNCHANGED. Its clause 'actual model variant, OS/API/build/ABI/RAM not yet verified' is now superseded in fact by EV-16, but amending a confirmed decision is an owner action, not an agent action. Owner may wish to record a follow-up decision (next free DEC-13)."
+  },
+  "open_p0": [
+    "Q-03",
+    "Q-04",
+    "Q-05",
+    "Q-08"
+  ],
+  "fixture_install": {
+    "status": "INSTALLED_AND_LAUNCHED",
+    "approved_by_owner": true,
+    "date": "2026-12-20",
+    "package": "vn.alobanghe.poc",
+    "version_name": "0.1.0-poc-fixture",
+    "apk_sha256": "b9b450c0d7dff713b4016ca6b484979939d15176fb625b61623662f50ba03f5b",
+    "selected_abi": "arm64-v8a",
+    "runtime_permissions_granted": "none",
+    "services": "none",
+    "merged_manifest_note": "Shipped manifest carries one signature-level, app-scoped permission (DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION) injected by androidx.core:core:1.13.1; grants no device capability. Source manifest remains at zero uses-permission as validate_repo.py asserts. No android.permission.* requested; no RECORD_AUDIO, no INTERNET, no accessibility service.",
+    "note": "Install is not a launch, not a compatibility PASS, and not acceptance."
+  },
+  "q_08": {
+    "status": "open",
+    "answered_by_evidence": [
+      "Vivo Y04 identity",
+      "Android release/API/build",
+      "ABI list",
+      "physical RAM",
+      "available storage",
+      "dp and density",
+      "font scale",
+      "vendor OS label"
+    ],
+    "still_unanswered": [
+      "ASR-A0 service capability (isOnDeviceRecognitionAvailable / checkRecognitionSupport vi-VN) - PoC-01 scope, deliberately not queried"
+    ],
+    "resolution_rule": "Resolves only when the OWNER reviews EV-16 and says so. Never by an exit code, never by the agent."
+  },
+  "fixture_launch": {
+    "date": "2026-12-20",
+    "performed_by": "owner",
+    "owner_verdict_verbatim": "looks ok",
+    "adb_corroboration": "notLaunched=false, stopped=false, 0 crash-buffer entries for vn.alobanghe.poc",
+    "evidence_class": "OWNER_VISUAL_INFORMAL",
+    "screenshot_captured": false,
+    "establishes": "APK installs, launches and runs without crashing on a real Vivo Y04 (Android 15/API 35/arm64-v8a/4GB/320dp/font 1.3) on Technology Baseline v1.2.",
+    "does_not_establish": "NOT owner acceptance of S-00. NOT a UX-G01..G08 result - no structured accessibility review; UX-G02 fail-safe invariant not formally evaluated; S-05 debt (no semantics, no contentDescription, colour-only speaker cues, unverified contrast, no dark/high-contrast theme, no values-vi) unmeasured. No screenshot exists although S-00.acceptance_method names one. NOT ASR, speaker, latency, thermal or call-compatibility evidence. Does NOT resolve Q-08."
   }
 }
