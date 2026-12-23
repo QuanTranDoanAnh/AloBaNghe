@@ -96,9 +96,9 @@ Canonical: `docs/requirements.json`, `docs/decisions.json`, `docs/questions.json
   with owner/source and decision.
 - Supersession is explicit: set `supersedes` and `affected_requirements` on the new
   decision, set the old one to `superseded`.
-- New architectural decision → `DEC-19` in `docs/decisions.json`. `ADR-xx` is prose in
+- New architectural decision → `DEC-20` in `docs/decisions.json`. `ADR-xx` is prose in
   spec 04 only and creates nothing.
-- Next free IDs: `REQ-021`, `AC-021`, `DEC-19`, `Q-09`, `EV-17`, `S-11`, `CHG-16`,
+- Next free IDs: `REQ-021`, `AC-021`, `DEC-20`, `Q-09`, `EV-18`, `S-11`, `CHG-18`,
   `SRC-04`, `REF-25`.
 
 ## Invariants asserted by `tools/validate_repo.py`
@@ -115,11 +115,17 @@ Breaking any of these fails `spec_structure`. Do not "fix" the validator to pass
 6. `Q-01`, `Q-02` and `Q-08` stay `resolved` (`Q-08` resolved by owner on `EV-16`, 2026-12-20;
    the guard now blocks a silent reopen).
 7. `app/src/main/AndroidManifest.xml` has **zero** `uses-permission` and **zero** `service`.
+   Still true after `DEC-19` — the ASR-A0 probe did *not* relax this; every **release** build
+   carries no device capability.
 8. `ASR-X1` stays `EXCLUDED_PENDING_RIGHTS` in `benchmark/model_candidates.json`.
 9. Exactly five `docs/AloBaNghe_*.md` specifications, with balanced code fences.
 10. Every `REQ-\d{3}` cited in a specification resolves in the ledger.
 11. Every slice `checks` key is defined in `.startup/config.json → verification_commands`;
     every `context_paths` entry exists; no dependency cycles.
+12. `app/src/debug/AndroidManifest.xml`, **if present**, declares **exactly**
+    `android.permission.RECORD_AUDIO` and nothing else, and **zero** `service` (`DEC-19`).
+    This is an allow-list, not a relaxation: any additional permission fails the check.
+    Absent is fine; present-but-wider is not.
 
 ## Gate ladder
 

@@ -61,8 +61,22 @@ chk(de.get("DEC-09",{}).get("status")=="superseded" and de.get("DEC-13",{}).get(
 # flipped: it now prevents Q-08 being silently REOPENED, as it previously prevented premature closure.
 chk(q["Q-01"]["status"]==q["Q-02"]["status"]==q["Q-08"]["status"]=="resolved","Scope/device decision mismatch")
 manifest=ET.parse(root/"app/src/main/AndroidManifest.xml").getroot()
+# Invariant 7 is UNCHANGED: src/main stays at zero permissions and zero services, so every
+# RELEASE build carries no device capability. The ASR-A0 probe did NOT relax this (DEC-19).
 chk(not manifest.findall("uses-permission"),"Fixture unexpectedly requests permissions")
 chk(not manifest.findall(".//service"),"Fixture contains unexpected service")
+# Invariant 12 (DEC-19, CHG-17): the DEBUG-only manifest may declare EXACTLY RECORD_AUDIO and
+# nothing else, because android.speech.SpeechRecognizer requires it at class level. This is an
+# allow-list, not a relaxation: any additional permission, or any service, still fails. The
+# debug manifest is optional -- absent is fine; present-but-wider is not.
+ANDROID_NAME="{http://schemas.android.com/apk/res/android}name"
+dbg=root/"app/src/debug/AndroidManifest.xml"
+if dbg.exists():
+    d=ET.parse(dbg).getroot()
+    perms={e.attrib.get(ANDROID_NAME) for e in d.findall("uses-permission")}
+    chk(perms<={"android.permission.RECORD_AUDIO"},
+        f"Debug manifest declares unauthorized permissions: {sorted(perms-{'android.permission.RECORD_AUDIO'})}")
+    chk(not d.findall(".//service"),"Debug manifest contains unexpected service")
 models=json.loads((root/"benchmark/model_candidates.json").read_text())
 chk(any(x["id"]=="ASR-X1" and x["status"]=="EXCLUDED_PENDING_RIGHTS" for x in models["candidates"]),"Restricted model gate missing")
 files=list(docs.glob("AloBaNghe_*.md"))

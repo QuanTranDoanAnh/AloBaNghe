@@ -53,9 +53,18 @@ persisting inverts its intent.
 
 ## Permissions and platform boundaries
 
-- The fixture manifest has **zero `uses-permission` and zero `service`**, and
-  `tools/validate_repo.py` asserts it. Adding `RECORD_AUDIO` requires an approved slice, a
-  decision, **and** a corresponding validator update — never one without the others.
+- `app/src/main/AndroidManifest.xml` has **zero `uses-permission` and zero `service`**, and
+  `tools/validate_repo.py` asserts it (invariant 7). **This is still true.** Adding
+  `RECORD_AUDIO` requires an approved slice, a decision, **and** a corresponding validator
+  update — never one without the others.
+- **`RECORD_AUDIO` is declared in `app/src/debug/AndroidManifest.xml` only** (`DEC-19`, owner
+  2026-12-23), because `android.speech.SpeechRecognizer` requires it at class level and the
+  `ASR-A0` capability probe cannot run without it. It merges into `assembleDebug` and **never
+  into a release build** — verified by inspecting both merged manifests. Invariant 12
+  allow-lists exactly that one permission in the debug manifest. The probe does **capability
+  reads only**: it never calls `startListening`, uses `createOnDeviceSpeechRecognizer`
+  exclusively, logs metadata only, and is not on the launcher. **It authorizes no audio
+  capture.** The runtime grant is the owner's to give manually on the device.
 - `RECORD_AUDIO` is requested at runtime only after an explanation. A microphone or
   mediaProjection foreground service exists only if it is actually used, with capture state
   visible and a working stop. Revocation releases immediately.
