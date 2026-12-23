@@ -107,17 +107,26 @@ class AsrA0ProbeActivity : ComponentActivity() {
                     fun matches(list: List<String>) =
                         list.any { it.equals(LANG, true) || it.replace('_', '-').startsWith("vi", true) }
 
+                    // The four lists are DISJOINT CATEGORIES, not overlapping sets:
+                    //   installed = ready to use offline NOW
+                    //   supported = supported on-device but NEEDS DOWNLOADING first
+                    //   pending   = download in progress
+                    // So vi absent from `supported` while present in `installed` means
+                    // "already downloaded", NOT "unsupported". Labelled explicitly here
+                    // because the naive reading inverts the result.
                     val viInstalled = matches(installed)
-                    val viSupported = matches(supported)
+                    val viNeedsDownload = matches(supported)
                     val viPending = matches(pending)
-                    Log.i(TAG, "vi INSTALLED on-device           : $viInstalled")
-                    Log.i(TAG, "vi SUPPORTED on-device           : $viSupported")
-                    Log.i(TAG, "vi PENDING download              : $viPending")
+                    Log.i(TAG, "vi READY OFFLINE now (installed)  : $viInstalled")
+                    Log.i(TAG, "vi needs download (supported list): $viNeedsDownload")
+                    Log.i(TAG, "vi download in progress (pending) : $viPending")
                     Log.i(TAG, when {
-                        viInstalled -> "RESULT: vi-VN ON-DEVICE MODEL PRESENT -- A0 is a candidate. " +
-                            "Accuracy, latency and offline behaviour remain UNMEASURED."
-                        viSupported || viPending -> "RESULT: vi-VN SUPPORTED BUT NOT INSTALLED -- a pack " +
-                            "download is required. Not usable offline as-is (REQ-012)."
+                        viInstalled -> "RESULT: vi-VN ON-DEVICE MODEL INSTALLED AND READY OFFLINE -- A0 is a " +
+                            "candidate. Accuracy (WER/CER), latency (p50/p95), real airplane-mode behaviour, " +
+                            "RTF, memory and thermals all remain UNMEASURED. This is a CAPABILITY result, " +
+                            "not a performance result, and not a PASS."
+                        viNeedsDownload || viPending -> "RESULT: vi-VN supported on-device but NOT INSTALLED -- " +
+                            "a pack download is required, so it is not usable offline as-is (REQ-012)."
                         else -> "RESULT: vi-VN NOT SUPPORTED on-device by this recognizer."
                     })
                     finishProbe(recognizer)
